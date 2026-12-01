@@ -403,6 +403,13 @@ nur unten; oben sitzt eine Korrektur auf die Versalhöhe des Nachbartextes.
       `title` und `linkedin` sind dafür optional geworden, die Karte
       zeigt ohne Funktion den Namen allein. Kommt die Funktion, kommt sie
       als eine Zeile dazu.
+- [x] Sven Kalisch heißt „Gründer und Gesellschafter" (Patrick,
+      01.12.2026) — in der Stimmen-Karte, im Inventar und im Zitatblock des
+      teccle-Cases. **Eine Stelle bleibt bewusst anders:** der Fließtext im
+      Kapitel zur Auszeichnung nennt ihn „Gründer und Geschäftsführer".
+      Dort gibt der Satz wieder, wen die Leserschaft der IT-BUSINESS gewählt
+      hat; das ist eine Angabe der Zeitschrift, kein Rollenschild von uns.
+      Wer das angleicht, ändert eine berichtete Tatsache.
 - [ ] Das kurze Zitat reißt ein Loch in die Karte: die Stimmen laufen auf
       gleicher Höhe, und zwei Zeilen stehen neben fünf. Auf dem Handy bleiben
       rund 400px Papier zwischen Zitat und Namenszeile. Entweder ein längeres

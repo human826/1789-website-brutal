@@ -439,7 +439,7 @@ export const cases: CaseStudy[] = [
             kind: 'quote',
             text: 'Aktuell sind wir viele gute Unternehmen, aber noch keine gute Gruppe.',
             author: 'Sven Kalisch',
-            role: 'Gründer und Geschäftsführer, teccle Group',
+            role: 'Gründer und Gesellschafter, teccle Group',
             photo: '/testimonials/sven-kalisch.jpeg',
           },
           {

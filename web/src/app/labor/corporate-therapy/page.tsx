@@ -102,9 +102,9 @@ export default function CorporateTherapyPage() {
       </section>
 
       <ClosingCta
-        eyebrow="Ihr Anlass"
+        eyebrow="Euer Anlass"
         line1="Welche Strukturfrage"
-        line2="steht bei Ihnen an?"
+        line2="steht bei euch an?"
         body="Ein erstes Gespräch ist zum Zuhören da. Was daraus folgt, entscheiden wir danach gemeinsam."
         cta="Gespräch anfragen"
       />

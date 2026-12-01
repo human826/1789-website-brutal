@@ -415,10 +415,16 @@ nur unten; oben sitzt eine Korrektur auf die Versalhöhe des Nachbartextes.
       Quelldokumente tragen die Fehler noch.
 - Gedankenstriche im sichtbaren Text sind Halbgeviertstriche (–), nicht
   Geviertstriche (—). Gilt für alle neuen Texte.
-- [x] Kontakt-E-Mail entschieden (Patrick, 26.11.2026): Footer, Kontaktseite
-      und Impressum tragen `mary-jane@1789innovations.com`, die Arbeitsadresse.
-      Sie ersetzt die beiden abweichenden Altadressen `hello@1789consulting.de`
-      und `hello@1789.consulting`.
+- [x] Kontakt-E-Mail: Footer, Kontaktseite und Impressum tragen
+      `hello@1789innovations.com` (Mary, 01.12.2026). Vorher standen dort
+      `hello@1789consulting.de`, `hello@1789.consulting` und vorläufig
+      `mary-jane@1789innovations.com`. Damit ist auch die Frage nach der
+      Eingangsadresse im Footer beantwortet.
+- **Anrede: Die Seite duzt, immer im Plural** („Was wird bei euch gerade neu
+  verhandelt?"). Kein „Sie", kein „du" (Mary, 01.12.2026). Gilt auch für die
+  Datenschutzerklärung. Ausgenommen bleibt, wo „Sie" die Seite meint und
+  nicht den Leser — „Sie wird einmal erzeugt" steht so in `legal.ts` und ist
+  kein übersehener Rest.
 - [ ] Das Impressum führt **keine** Telefonnummer. Marys Redaktion trug dort
       vorläufig ihre private Mobilnummer; welche Nummer öffentlich stehen soll,
       ist offen (Patrick, 26.11.2026). § 5 DDG verlangt keine, die E-Mail

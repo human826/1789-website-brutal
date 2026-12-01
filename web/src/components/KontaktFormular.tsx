@@ -77,7 +77,7 @@ export function KontaktFormular({ mail }: { mail: string }) {
           id="organisation"
           name="organisation"
           type="text"
-          placeholder="Ihr Unternehmen"
+          placeholder="Euer Unternehmen"
         />
       </div>
 
@@ -96,14 +96,14 @@ export function KontaktFormular({ mail }: { mail: string }) {
 
       <div className="field">
         <label className="field-label" htmlFor="situation">
-          Ihre Situation
+          Eure Situation
         </label>
         <textarea
           className="input"
           id="situation"
           name="situation"
           rows={5}
-          placeholder="Beschreiben Sie kurz, womit Sie sich gerade beschäftigen – welche Spannung, welche Lücke, welches Thema."
+          placeholder="Beschreibt kurz, womit ihr euch gerade beschäftigt – welche Spannung, welche Lücke, welches Thema."
         />
       </div>
 
@@ -113,8 +113,8 @@ export function KontaktFormular({ mail }: { mail: string }) {
 
       <p className="unit" style={{ marginTop: 'var(--u3)' }} aria-live="polite">
         {offen
-          ? `Ihr Mailprogramm sollte sich geöffnet haben. Falls nicht: ${mail}`
-          : `Der Knopf öffnet eine vorbereitete E-Mail. Sie sehen sie, bevor Sie sie abschicken.`}
+          ? `Euer Mailprogramm sollte sich geöffnet haben. Falls nicht: ${mail}`
+          : `Der Knopf öffnet eine vorbereitete E-Mail. Ihr seht sie, bevor ihr sie abschickt.`}
       </p>
     </form>
   )

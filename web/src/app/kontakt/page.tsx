@@ -6,7 +6,7 @@ export default function KontaktPage() {
   return (
     <main>
       <PageHero
-        line1="Was wird bei Ihnen"
+        line1="Was wird bei euch"
         line2="gerade neu verhandelt?"
       />
 
@@ -29,7 +29,7 @@ export default function KontaktPage() {
             <div className="c7">
               <p className="body-lg">
                 Ein erstes Gespräch ist zum Zuhören da. Wir wollen verstehen, was
-                bei Ihnen in Bewegung ist und wer darüber verhandelt. Was daraus
+                bei euch in Bewegung ist und wer darüber verhandelt. Was daraus
                 folgt, entscheiden wir danach gemeinsam.
               </p>
             </div>

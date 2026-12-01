@@ -1,6 +1,6 @@
 import { POSTS, activeCategories, activeTopics } from '@/content/labor'
 import { LABOR_LEDE, TOPICS } from '@/data/labor'
-import { PageHero, SectionHead, ClosingCta } from '@/components/ui'
+import { PageHero, ClosingCta } from '@/components/ui'
 import { LaborMosaic } from '@/components/LaborMosaic'
 
 /* ═══ LABOR ════════════════════════════════════════════════════════════════
@@ -24,16 +24,19 @@ export default function LaborPage() {
     <main>
       <PageHero line1="Wo Theorie" line2="auf Praxis trifft." body={LABOR_LEDE} />
 
+      {/* Ohne Marke und Leiste: das Mosaik folgt direkt auf den Seitenkopf
+          (Mary, 01.12.2026). Die Filterzeile trägt den Abschnitt jetzt
+          selbst — sie sagt mit „18 Beiträge", was hier steht, und eine
+          Marke darüber hätte das ein zweites Mal gesagt. */}
       <section className="slab">
         <div className="shell">
-          <SectionHead label="Archiv" />
           <LaborMosaic posts={POSTS} categories={categories} topics={topics} />
         </div>
       </section>
 
       <ClosingCta
-        eyebrow="Ihr Anlass"
-        line1="Was wird bei Ihnen"
+        eyebrow="Euer Anlass"
+        line1="Was wird bei euch"
         line2="gerade neu verhandelt?"
         body="Ein erstes Gespräch ist zum Zuhören da. Was daraus folgt, entscheiden wir danach gemeinsam."
         cta="Gespräch anfragen"

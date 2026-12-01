@@ -59,9 +59,6 @@ export default function AnsatzPage() {
                 </span>
               </h2>
             </div>
-            <div className="c5">
-              <p className="body-lg">{ANSATZ.logic.intro}</p>
-            </div>
           </div>
 
           <div
@@ -86,13 +83,6 @@ export default function AnsatzPage() {
             art={1}
           />
 
-          <div className="g2 statement">
-            {ANSATZ.logic.close.map((p) => (
-              <p key={p} className="body-lg">
-                {p}
-              </p>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -229,9 +219,9 @@ export default function AnsatzPage() {
       })}
 
       <ClosingCta
-        eyebrow="Ihr Anlass"
+        eyebrow="Euer Anlass"
         line1="Welche Strukturfrage"
-        line2="steht bei Ihnen an?"
+        line2="steht bei euch an?"
         body={ANSATZ.cta}
         cta="Gespräch anfragen"
       />

@@ -1330,7 +1330,35 @@ a.endcell:hover .unit { color: var(--red); }
    liegt; auf dem Handy bleibt der Hover nach dem Tippen hängen, dort ist der
    Chip dauerhaft unlesbar. Im iOS-Simulator gesehen (27.11.2026).         */
 .labor-filter .chip:not(.chip-fill):hover { border-color: var(--ink); color: var(--ink); }
-.labor-filter-count { margin-top: var(--u); }
+/* Zählzeile und Ausgang auf einer Linie: links, wie viel die Auswahl übrig
+   lässt, rechts der Weg zurück. Der Ausgang steht nur, wenn gefiltert ist —
+   ein abgeschalteter Knopf auf einer ungefilterten Seite wäre eine
+   Behauptung über einen Zustand, den es nicht gibt. */
+.labor-filter-foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--u3);
+  margin-top: var(--u);
+}
+.labor-filter-count { margin-top: 0; }
+
+/* Zurücksetzen ist keine Auswahl, sondern der Ausgang aus einer. Es trägt
+   deshalb nicht die Form der Chips — ein Rahmen daneben läse sich als
+   dreizehnter Wert — sondern die Mikrozeile über der Haarlinie, die das
+   System für Handlungen im Fließtext führt. */
+.labor-filter-reset {
+  font-family: var(--font-micro);
+  font-size: var(--t-10);
+  letter-spacing: var(--track-micro);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink);
+  border-bottom: var(--rule);
+  padding-bottom: 2px;
+  transition: color var(--snap), border-color var(--snap);
+}
+.labor-filter-reset:hover { color: var(--red); border-bottom-color: var(--red); }
 
 @media (max-width: 720px) {
   .labor-filter-row { grid-template-columns: minmax(0, 1fr); gap: var(--u2); }

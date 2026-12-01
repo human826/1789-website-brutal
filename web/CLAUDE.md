@@ -248,12 +248,15 @@ nur unten; oben sitzt eine Korrektur auf die Versalhöhe des Nachbartextes.
       1780ms fertig, der Knopf bei 2020ms. Die primäre Handlung der
       Startseite ist damit zwei Sekunden lang nicht da. Gewollt oder nicht
       ist eine Geschmacksfrage — der Preis ist gemessen.
-- [ ] Der Labor-Filter hat keinen Ausgang. Zwölf Chips, Mehrfachauswahl,
-      und wer vier gewählt hat, braucht vier Klicks zurück. Der Kommentar in
-      `LaborMosaic.tsx` begründet das damit, ein „Alle“-Knopf wäre nur ein
-      zweiter Weg zum selben Zustand. Das trifft nur den Hinweg: auf dem
-      Rückweg ist er der einzige kurze. Ein „Auswahl zurücksetzen“ neben der
-      Zählzeile, nur sichtbar wenn gefiltert ist, wäre die kleine Lösung.
+- [x] Der Labor-Filter hat einen Ausgang (Patrick, 01.12.2026).
+      „Auswahl zurücksetzen“ steht rechts neben der Zählzeile, auf derselben
+      Linie, und nur dann, wenn gefiltert ist. Es trägt nicht die Form der
+      Chips — ein Rahmen daneben läse sich als dreizehnter Wert — sondern
+      die Mikrozeile über der Haarlinie. Der Knopf verschwindet mit dem
+      Klick, der ihn auslöst; der Fokus wandert deshalb auf den ersten Chip
+      statt auf den Seitenanfang. Die alte Begründung im Code (ein
+      „Alle“-Knopf wäre nur ein zweiter Weg zum selben Zustand) traf den
+      Hinweg, nicht den Rückweg — sie steht korrigiert dort.
 - [ ] Kein Skip-Link. Wer mit der Tastatur navigiert, tabbt auf jeder Seite
       erst durch sieben Navigationspunkte — auf der Startseite stehen 53
       fokussierbare Elemente.

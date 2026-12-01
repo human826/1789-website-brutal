@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import Link from 'next/link'
 import {
   ARCHIVE_NOTE,
@@ -20,9 +20,15 @@ import { AsciiArt } from '@/components/AsciiArt'
    über die Seite reichen.
 
    Zwei Reihen Filter, Kategorie und Thema, beide mit Mehrfachauswahl. Nichts
-   ausgewählt heißt alles — deshalb gibt es keinen „Alle"-Knopf, der nur ein
-   zweiter Weg zum selben Zustand wäre. Ausgewählt ist ein Chip in der
-   Füllung, die das System dafür führt (.chip-fill).
+   ausgewählt heißt alles. Ausgewählt ist ein Chip in der Füllung, die das
+   System dafür führt (.chip-fill).
+
+   Einen „Alle"-Knopf gab es bis zum 01.12.2026 nicht, mit der Begründung,
+   er wäre nur ein zweiter Weg zum selben Zustand. Das trifft den Hinweg:
+   wer alles sehen will, wählt einfach nichts. Auf dem Rückweg trifft es
+   nicht zu — wer vier Chips gewählt hat, braucht vier Klicks zurück, und
+   jeder einzelne baut das Mosaik neu auf. Das Zurücksetzen steht deshalb
+   neben der Zählzeile und nur dann, wenn es etwas zurückzusetzen gibt.
 
    Kein Zustand in der Adresse: beim statischen Export liest den niemand beim
    Ausliefern, und ein Filter, der erst nach dem Laden greift, ließe die Seite
@@ -57,6 +63,7 @@ function Tile({ p, wide }: { p: LaborPost; wide: boolean }) {
 export function LaborMosaic({ posts, categories, topics }: Props) {
   const [pickedCats, setCats] = useState<string[]>([])
   const [pickedTopics, setTopics] = useState<string[]>([])
+  const firstChip = useRef<HTMLButtonElement>(null)
 
   const toggle = (list: string[], set: (v: string[]) => void, value: string) =>
     set(list.includes(value) ? list.filter((v) => v !== value) : [...list, value])
@@ -70,15 +77,26 @@ export function LaborMosaic({ posts, categories, topics }: Props) {
 
   const filtered = pickedCats.length > 0 || pickedTopics.length > 0
 
+  /* Der Knopf verschwindet mit dem Klick, der ihn auslöst — ohne das hier
+     fällt der Fokus auf den Seitenanfang zurück, und wer mit der Tastatur
+     filtert, tabbt sich von vorn durch die Navigation. Er landet deshalb
+     auf dem ersten Chip, also dort, wo die Auswahl beginnt. */
+  function reset() {
+    setCats([])
+    setTopics([])
+    firstChip.current?.focus()
+  }
+
   return (
     <>
       <div className="labor-filter">
         <div className="labor-filter-row">
           <span className="eyebrow">Kategorie</span>
           <div className="chips">
-            {categories.map((c) => (
+            {categories.map((c, i) => (
               <button
                 key={c}
+                ref={i === 0 ? firstChip : undefined}
                 type="button"
                 className={pickedCats.includes(c) ? 'chip chip-fill' : 'chip'}
                 aria-pressed={pickedCats.includes(c)}
@@ -107,11 +125,19 @@ export function LaborMosaic({ posts, categories, topics }: Props) {
           </div>
         </div>
 
-        <p className="unit labor-filter-count" aria-live="polite">
-          {filtered
-            ? `${shown.length} von ${posts.length} Beiträgen`
-            : `${posts.length} Beiträge`}
-        </p>
+        <div className="labor-filter-foot">
+          <p className="unit labor-filter-count" aria-live="polite">
+            {filtered
+              ? `${shown.length} von ${posts.length} Beiträgen`
+              : `${posts.length} Beiträge`}
+          </p>
+
+          {filtered && (
+            <button type="button" className="labor-filter-reset" onClick={reset}>
+              Auswahl zurücksetzen
+            </button>
+          )}
+        </div>
       </div>
 
       <div className="hairgrid mosaic">

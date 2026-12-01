@@ -304,15 +304,24 @@ nur unten; oben sitzt eine Korrektur auf die Versalhöhe des Nachbartextes.
       Tippen hängen, und da er denselben Wert trägt wie die aktuelle
       Seite, standen danach zwei Punkte im Akzent. Die Rückmeldung gilt
       jetzt nur unter `@media (hover: hover)`.
-- [ ] Unter der schwebenden Leiste von iOS Safari bleibt bei offenem
-      Menü ein Streifen der Seite sichtbar, rund 75pt hoch. Das Overlay
-      ist `position: fixed; inset: 0` und endet dort, wo der
-      Layout-Viewport endet; der Bereich hinter der Leiste gehört nicht
-      dazu. `100dvh`, `100lvh` und `100vh` im Simulator durchprobiert
-      (iOS 26, 01.12.2026) — alle drei messen dort dasselbe, keines
-      schließt die Lücke. Ein fest gesetzter Überstand wäre geraten.
-      Kosmetisch und hinter einer durchscheinenden Leiste; liegen
-      gelassen, nicht übersehen.
+- [x] Der Streifen unter der iOS-Leiste ist weg (01.12.2026). Am Gerät
+      gemessen statt geraten (iPhone 17, iOS 26): innerHeight 714pt,
+      100dvh und 100svh ebenfalls 714, 100vh und 100lvh 754,
+      screen.height 874. Ein festes Element mit `inset: 0` misst 714;
+      mit `bottom: -20vh` misst es 865 — **gezeichnet werden trotzdem
+      nur rund 723.** Safari beschneidet feste Elemente am
+      Layout-Viewport, deshalb schließt keine Höhenangabe die Lücke.
+      Gelöst andersherum: nicht das Menü größer machen, sondern das
+      ausblenden, was dort durchscheint. `body.nav-offen > main` und
+      `> footer` bekommen `visibility: hidden`, im Streifen steht dann
+      der Grund des body — dasselbe Papier wie im Menü.
+      Das holt zurück, was mit `aria-modal` aufgegeben wurde:
+      `visibility: hidden` nimmt Inhalt und Fuß aus dem Zugriffsbaum
+      und aus der Tabfolge. Der Kopf bleibt, dort sitzt der
+      Schließknopf.
+      Dabei mitgenommen: wird das Fenster bei offenem Menü über 860px
+      gezogen, schließt es sich selbst — sonst stünde ein offenes Menü
+      ohne sichtbaren Schließknopf vor ausgeblendetem Inhalt.
 - [ ] `/intern/svg-morph` ist ein Alt-Werkzeug und noch **nicht** auf das neue
       System umgestellt — einzige Stelle mit Alt-Tokens (terra/sage) und mit
       Klassennamen, die es in `globals.css` nicht gibt. Lag bis 26.11.2026
@@ -514,10 +523,11 @@ nur unten; oben sitzt eine Korrektur auf die Versalhöhe des Nachbartextes.
       Antworten nicht mehr reichen. 1789.“, verlinkt auf den Case
       Personalgewinnung. Die Lesefassung des Cases trägt weiterhin keinen
       Zitatblock — die Stimme steht nur in der Leiste.
-      **Seine Funktion ist nirgends belegt und deshalb nicht gesetzt.**
-      `title` und `linkedin` sind dafür optional geworden, die Karte
-      zeigt ohne Funktion den Namen allein. Kommt die Funktion, kommt sie
-      als eine Zeile dazu.
+      Funktion: **Amtsleiter** (Patrick, 01.12.2026, nachgereicht). In der
+      Karte steht nur das Amt — das Haus nennt die Zeile über dem Zitat.
+      `title` und `linkedin` bleiben optional — die Karte kommt auch
+      ohne Funktion aus, falls eine künftige Stimme keine mitbringt.
+      `linkedin` fehlt bei ihm weiterhin und wird nirgends gerendert.
 - [x] Sven Kalisch heißt „Gründer und Gesellschafter" (Patrick,
       01.12.2026) — in der Stimmen-Karte, im Inventar und im Zitatblock des
       teccle-Cases. **Eine Stelle bleibt bewusst anders:** der Fließtext im

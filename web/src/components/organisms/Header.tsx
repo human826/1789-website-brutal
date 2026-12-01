@@ -46,6 +46,9 @@ export function Header() {
 
     const scrollLock = document.body.style.overflow
     document.body.style.overflow = 'hidden'
+    /* Blendet Inhalt und Fuß aus, solange das Menü steht — siehe
+       `.nav-offen` in der globals.css. */
+    document.body.classList.add('nav-offen')
 
     const ring = () => [
       ...(toggle.current ? [toggle.current] : []),
@@ -74,10 +77,21 @@ export function Header() {
       }
     }
 
+    /* Der Umschalter verschwindet ab 861px, das Overlay hat keine
+       Medienabfrage. Wer das Menü auf dem Handy öffnet und dann das Fenster
+       aufzieht — oder das Gerät dreht — hätte sonst ein offenes Menü ohne
+       sichtbaren Schließknopf vor einem ausgeblendeten Inhalt. */
+    const desktop = window.matchMedia('(min-width: 861px)')
+    const onWide = () => desktop.matches && setOpen(false)
+    desktop.addEventListener('change', onWide)
+    onWide()
+
     document.addEventListener('keydown', onKey)
     return () => {
+      desktop.removeEventListener('change', onWide)
       document.removeEventListener('keydown', onKey)
       document.body.style.overflow = scrollLock
+      document.body.classList.remove('nav-offen')
     }
   }, [open])
 
@@ -228,13 +242,9 @@ export function Header() {
 
         .nav-overlay {
           position: fixed; inset: 0; z-index: 99;
-          /* Unter der schwebenden Leiste von iOS Safari bleibt ein Streifen
-             der Seite sichtbar, rund 75pt hoch. Das Overlay endet dort, wo
-             der Layout-Viewport endet. 100dvh, 100lvh und 100vh habe ich
-             im Simulator durchprobiert (iOS 26, 01.12.2026) — alle drei
-             messen hier dasselbe, keines schließt die Lücke. Ein fest
-             gesetzter Überstand wäre geraten. Steht als offener Punkt in
-             der CLAUDE.md. */
+          /* Die Lücke unter der Leiste von iOS Safari schließt keine
+             Höhenangabe — die Begründung steht bei „.nav-offen“ in der
+             globals.css. */
           background: var(--paper);
           overflow-y: auto;
         }

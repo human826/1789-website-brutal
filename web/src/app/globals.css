@@ -643,6 +643,26 @@ a.card:hover .plate::before { background-position: 3px 4px; }
    Achtung: --sunk ist auch der Hover-Wert von .tile, .card, .row und
    .arc-cell. Auf diesem Grund verschwindet deren Rückmeldung, er gehört
    deshalb nicht unter Flächen, die darauf reagieren.                      */
+/* ═══ OFFENES MENÜ ═════════════════════════════════════════════════════
+   iOS Safari zeichnet die Seite hinter seiner schwebenden Leiste weiter, und
+   ein `position: fixed`-Element reicht dort nicht hin. Am Gerät gemessen
+   (iPhone 17, iOS 26, 01.12.2026): innerHeight 714pt, 100dvh und 100svh
+   ebenfalls 714, 100vh und 100lvh 754, screen.height 874. Ein festes
+   Element mit `inset: 0` misst 714. Gibt man ihm `bottom: -20vh`, misst es
+   865 — **gezeichnet werden trotzdem nur rund 723.** Safari beschneidet
+   feste Elemente am Layout-Viewport. Keine Höhenangabe schließt die Lücke,
+   weder dvh noch lvh noch vh noch ein Überstand.
+
+   Also andersherum: nicht das Menü größer machen, sondern das ausblenden,
+   was dort durchscheint. In dem Streifen steht dann der Grund des body —
+   dasselbe Papier, das auch das Menü trägt.
+
+   Das holt nebenbei zurück, was mit `aria-modal` aufgegeben wurde:
+   `visibility: hidden` nimmt Inhalt und Fuß aus dem Zugriffsbaum und aus
+   der Tabfolge. Der Kopf bleibt stehen, denn dort sitzt der Schließknopf. */
+body.nav-offen > main,
+body.nav-offen > footer { visibility: hidden; }
+
 .slab-sunk { background: var(--sunk); }
 
 /* Der vertiefte Grund ist eine Stufe dunkler als das Papier, und `--ink-45`

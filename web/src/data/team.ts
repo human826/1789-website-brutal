@@ -100,6 +100,10 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     quote: 'Wenn einfache Antworten nicht mehr reichen. 1789.',
     name: 'Markus Röck',
+    /* Patrick, 01.12.2026: „Amtsleiter der Branddirektion in Frankfurt am
+       Main“. Hier steht nur das Amt — das Haus nennt die Zeile über dem
+       Zitat, wie bei den anderen fünf Stimmen auch. */
+    title: 'Amtsleiter',
     company: 'Branddirektion Frankfurt am Main',
     photo: '/testimonials/markus-roeck.jpg',
     caseHref: '/projekte/steuerung-der-personalgewinnung',

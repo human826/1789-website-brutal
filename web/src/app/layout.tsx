@@ -65,6 +65,18 @@ export default function RootLayout({
   return (
     <html lang="de" className={`${martian.variable} ${jet.variable}`}>
       <body>
+        {/* Der erste fokussierbare Punkt jeder Seite. Ohne ihn tabbt man
+            sich überall erst durch sieben Navigationspunkte, bevor der
+            Inhalt beginnt — auf der Startseite stehen 53 fokussierbare
+            Elemente. Unsichtbar, bis ihn jemand mit der Tastatur
+            erreicht. Das Ziel ist das `main` selbst, nicht ein Umschlag
+            darum: so meldet die Vorlesesoftware beim Ankommen den
+            Hauptbereich. `tabIndex={-1}` dort ist nötig, weil ein `main`
+            von sich aus keinen Fokus annimmt und Safari den Sprung sonst
+            nur scrollt, ohne den Fokus mitzunehmen. */}
+        <a href="#inhalt" className="skip-link">
+          Zum Inhalt
+        </a>
         <Header />
         {children}
         <Footer />

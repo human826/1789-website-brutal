@@ -88,7 +88,7 @@ export default async function LaborPostPage({
   if (!p) notFound()
 
   return (
-    <main>
+    <main id="inhalt" tabIndex={-1}>
       {/* ═══ KOPF ═══════════════════════════════════════════════════════════ */}
       <header
         className="slab"

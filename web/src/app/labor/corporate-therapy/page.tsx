@@ -25,7 +25,7 @@ export default function CorporateTherapyPage() {
   const episodes = POSTS.filter((p) => p.category === 'Podcast')
 
   return (
-    <main>
+    <main id="inhalt" tabIndex={-1}>
       {/* ═══ KOPF ═══════════════════════════════════════════════════════════ */}
       <header
         className="slab"

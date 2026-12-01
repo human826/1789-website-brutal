@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 
 export default function AnsatzPage() {
   return (
-    <main>
+    <main id="inhalt" tabIndex={-1}>
       <PageHero
         line1="Modelle verändern Praxis."
         line2="Praxis verändert Modelle."

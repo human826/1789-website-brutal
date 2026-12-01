@@ -137,6 +137,35 @@
   html { scroll-behavior: auto; }
 }
 
+/* ═══ SPRUNG ZUM INHALT ═══════════════════════════════════════════
+   Steht außerhalb des Bildes, bis ihn jemand mit der Tastatur erreicht; dann
+   fährt er über die Leiste. Nicht `display: none` und nicht `visibility:
+   hidden` — beides nimmt ihn aus der Tabfolge, und genau dort soll er stehen.
+   Er sitzt über dem Kopf (dessen z-index ist 100) und trägt die Form eines
+   gefüllten Knopfes, damit er auf jedem Grund liest.                        */
+.skip-link {
+  position: fixed;
+  top: var(--u2);
+  left: var(--gutter);
+  z-index: 200;
+  transform: translateY(-300%);
+  background: var(--ink);
+  color: var(--paper);
+  padding: 10px var(--u2);
+  font-family: var(--font-micro);
+  font-size: var(--t-11);
+  font-weight: 600;
+  letter-spacing: var(--track-micro);
+  text-transform: uppercase;
+  transition: transform var(--snap);
+}
+.skip-link:focus { transform: none; }
+
+/* Das Sprungziel nimmt den Fokus nur, damit der Sprung ihn mitnimmt — es ist
+   kein Bedienelement und bekommt deshalb keinen Fokusring. Ohne das hier
+   zieht `:focus-visible` beim Ankommen einen Rahmen um die ganze Seite. */
+main:focus { outline: none; }
+
 /* ═══ 00 · RESET ═══════════════════════════════════════════════════════════ */
 
 *, *::before, *::after { box-sizing: border-box; }

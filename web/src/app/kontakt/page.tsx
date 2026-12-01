@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function KontaktPage() {
   return (
-    <main>
+    <main id="inhalt" tabIndex={-1}>
       {/* ═══ KOPF ═══════════════════════════════════════════════════════════
           Die Seite hatte drei Abschnitte: heller Kopf, dunkles Band mit
           Prämisse und Daten, helle Fläche mit der Form. Bei 1440×900 begann

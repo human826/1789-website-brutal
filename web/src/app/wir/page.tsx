@@ -41,7 +41,7 @@ export const metadata: Metadata = {
 
 export default function WirPage() {
   return (
-    <main>
+    <main id="inhalt" tabIndex={-1}>
       <PageHero
         line1="Verschiedene Köpfe,"
         line2="eine Haltung."

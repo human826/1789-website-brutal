@@ -257,9 +257,15 @@ nur unten; oben sitzt eine Korrektur auf die Versalhöhe des Nachbartextes.
       statt auf den Seitenanfang. Die alte Begründung im Code (ein
       „Alle“-Knopf wäre nur ein zweiter Weg zum selben Zustand) traf den
       Hinweg, nicht den Rückweg — sie steht korrigiert dort.
-- [ ] Kein Skip-Link. Wer mit der Tastatur navigiert, tabbt auf jeder Seite
-      erst durch sieben Navigationspunkte — auf der Startseite stehen 53
-      fokussierbare Elemente.
+- [x] Skip-Link liegt an (Patrick, 01.12.2026). „Zum Inhalt“ ist der erste
+      fokussierbare Punkt jeder Seite, unsichtbar bis zum Fokus, dann ein
+      gefüllter Knopf über der Leiste. Ziel ist das `main` selbst — nicht
+      ein Umschlag darum, damit die Vorlesesoftware beim Ankommen den
+      Hauptbereich meldet. Jedes `main` trägt dafür `id="inhalt"` und
+      `tabIndex={-1}`: ohne das nimmt es den Fokus nicht an, und Safari
+      scrollt dann nur, ohne ihn mitzunehmen. Geprüft: Tab landet auf dem
+      Link, der Sprung setzt den Fokus auf `MAIN#inhalt`, der nächste Tab
+      auf das erste Bedienelement im Inhalt.
 - [ ] Das mobile Menü trägt `role="dialog"` und `aria-modal`, fängt den
       Fokus aber nicht, schließt nicht auf Escape und sperrt das Scrollen
       im Hintergrund nicht. Auf dem Desktop ab 860px nicht sichtbar, deshalb

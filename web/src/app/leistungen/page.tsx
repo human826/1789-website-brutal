@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function LeistungenPage() {
   return (
-    <main>
+    <main id="inhalt" tabIndex={-1}>
       {/* ═══ KOPF ═════════════════════════════════════════════════════════════
           Das Kopfpaar der Startseite: links die Aussage und der Vorspann,
           rechts eine Fläche. Der gemeinsame PageHero trägt nur Text über die

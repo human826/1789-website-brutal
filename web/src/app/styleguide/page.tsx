@@ -74,7 +74,7 @@ function Demo({ label, children }: { label: string; children: ReactNode }) {
 
 export default function Styleguide() {
   return (
-    <main className="spec">
+    <main id="inhalt" tabIndex={-1} className="spec">
       {/* ── Titelblatt ───────────────────────────────────────────────────── */}
       <header className="slab spec-cover">
         <div className="shell">

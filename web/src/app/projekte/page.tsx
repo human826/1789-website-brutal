@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function ProjektePage() {
   return (
-    <main>
+    <main id="inhalt" tabIndex={-1}>
       <PageHero
         line1="Organisationen,"
         line2="die ihre Ordnung neu verhandelt haben."

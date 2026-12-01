@@ -71,11 +71,11 @@ export default function LaborPage() {
         }
       />
 
-      {/* ═══ ARCHIV ═══════════════════════════════════════════════════════════ */}
+      {/* ═══ ARCHIV ═══════════════════════════════════════════════════════════
+          Ohne Marke und Leiste: das Mosaik folgt direkt auf den Seitenkopf
+          (Mary, 01.12.2026). */}
       <section className="slab">
         <div className="shell">
-          <SectionHead label="Archiv" />
-
           <div className="hairgrid mosaic">
             <Tile it={FEATURED} size="xl" />
             {ITEMS.map((it) => (

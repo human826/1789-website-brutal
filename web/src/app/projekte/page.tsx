@@ -48,7 +48,7 @@ export default function ProjektePage() {
         eyebrow="Bereit zur Diagnose?"
         line1="Jede Transformation"
         line2="beginnt mit dem Gap."
-        body="Das Erstgespräch dient der gegenseitigen Erkenntnis. Was wird bei Ihnen neu verhandelt?"
+        body="Das Erstgespräch dient der gegenseitigen Erkenntnis. Was wird bei euch neu verhandelt?"
         cta="Gespräch anfragen"
       />
     </main>

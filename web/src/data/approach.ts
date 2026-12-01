@@ -103,20 +103,18 @@ export const PHASES: Phase[] = [
   },
 ]
 
-/** Der Arbeitsbogen — Einleitung (/ansatz) und Schlusssatz (Startseite). */
+/** Der Arbeitsbogen — Einleitung (/ansatz). Die Notiz neben den Phasen auf
+ *  der Startseite ist gestrichen (Mary, 01.12.2026). */
 export const ARC = {
   intro:
     'Die Phasen ordnen die zentralen Fragen, Entscheidungen und Ergebnisse. Sie beschreiben wechselnde Schwerpunkte, keinen linearen Rollout. Modelling, Simulation und Continuation setzen sich in jeder Phase fort; Erkenntnisse können frühere Phasen wieder öffnen.',
-  note: 'Fünf Phasen, in denen ein konkretes Modell entsteht, verhandelt, durchgespielt und übergeben wird. Die Entscheidungen trifft die Organisation.',
 } as const
 
 /* ═══ STARTSEITE — DER BLICK ═══════════════════════════════════════════════
-   Drei Spannungen: jeweils ein Titelpaar, eine Beschreibung, ein Schlusssatz. */
+   Drei Spannungen: jeweils ein Titelpaar, eine Beschreibung, ein Schlusssatz.
+   Die Einleitung neben der Überschrift ist gestrichen (Mary, 01.12.2026). */
 
 export const BLICK = {
-  intro: [
-    'Ein gerettetes Projekt, ein gesichertes Budget, ein beendeter Konflikt. So entsteht Struktur. Und so bleibt sie, auch wenn ihr Anlass längst verschwunden ist. Wer sie verteidigt, hat Gründe. Wer sie umgeht, auch.',
-  ],
   tensions: [
     {
       title: ['Neue Strategie.', 'Alte Verteilung.'],
@@ -142,13 +140,10 @@ export const BLICK = {
 } as const
 
 /* ═══ STARTSEITE — WORAN WIR ARBEITEN ══════════════════════════════════════
-   Drei Perspektiven auf dieselbe Organisation, quer dazu AI-Human-Native.   */
+   Drei Perspektiven auf dieselbe Organisation, quer dazu AI-Human-Native.
+   Die Einleitung neben der Überschrift ist gestrichen (Mary, 01.12.2026).  */
 
 export const WORK = {
-  intro: [
-    'Wie eine Organisation Arbeit teilt. Wie sie entscheidet. Wer einsteht. Jede Organisation beantwortet diese Fragen – meist, ohne sie zu stellen.',
-    '1789 stellt sie. In drei Perspektiven.',
-  ],
   perspectives: [
     {
       title: 'Organizational Strategy',
@@ -204,9 +199,9 @@ export const ANSATZ = {
     'Auf dieser Grundlage klären wir mit den zuständigen Entscheidungsinstanzen die Designkriterien: Was soll sich verändern, was soll bestehen bleiben, welche Konsequenzen werden bewusst in Kauf genommen? Erst diese Kriterien machen einen Strukturvorschlag prüfbar.',
     'Gestaltet wird dabei immer dieselbe Organisation – ob der Anlass in Organizational Strategy, Governance Design oder Target Operating Model liegt. Je nach Anlass führt eine Perspektive; verbunden bleiben alle drei.',
   ],
+  /* Einleitung und Schlussabsätze der Arbeitslogik sind gestrichen
+     (Mary, 01.12.2026). */
   logic: {
-    intro:
-      '1789 bringt früh einen begründeten Entwurf ein; die Organisation prüft ihn, widerspricht und entscheidet. Modelling, Simulation und Continuation wechseln sich dabei nicht ab – sie setzen sich durch das ganze Mandat fort und verschieben nur ihr Gewicht.',
     functions: [
       {
         title: 'Modelling',
@@ -224,10 +219,6 @@ export const ANSATZ = {
         body: 'Schon während der Arbeit bauen sich interne Verantwortung, Entscheidungsrechte und praktische Fähigkeiten auf. Die Organisation soll die Modelle selbst verwenden, beobachten und revidieren können. Der Maßstab ist nachweisbar: Die vereinbarten Aufgaben laufen zunehmend ohne 1789 als zentrale Instanz weiter.',
       },
     ],
-    close: [
-      'Am Modell wird verhandelt. Entschieden wird durch die Instanzen, die dafür legitimiert sind – über Prioritäten, Strukturen und akzeptierte Zielkonflikte. Abstimmung ersetzt keine Entscheidung.',
-      '1789 vertritt begründete Positionen, hält Widersprüche sichtbar und bereitet die Entscheidung vor. Der Vorschlag wird dabei aufgebraucht – der Strohmann verschwindet. Was bleibt, ist eine Struktur, die ihre Verhandlung erinnert und wieder geöffnet werden kann. Auch die ausdrückliche Bestätigung des Bestehenden ist ein Ergebnis.',
-    ],
   },
-  cta: 'Ein Projekt beginnt selten mit einer fertig formulierten Strukturfrage. Im ersten Gespräch klären wir, welches Problem Ihre Organisation lösen will und ob unsere Arbeitsweise dafür passt.',
+  cta: 'Ein Projekt beginnt selten mit einer fertig formulierten Strukturfrage. Im ersten Gespräch klären wir, welches Problem eure Organisation lösen will und ob unsere Arbeitsweise dafür passt.',
 } as const

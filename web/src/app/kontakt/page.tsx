@@ -5,7 +5,7 @@ export default function KontaktPage() {
   return (
     <main>
       <PageHero
-        line1="Was wird bei Ihnen"
+        line1="Was wird bei euch"
         line2="gerade neu verhandelt?"
       />
 
@@ -28,7 +28,7 @@ export default function KontaktPage() {
             <div className="c7">
               <p className="body-lg">
                 Ein erstes Gespräch ist zum Zuhören da. Wir wollen verstehen, was
-                bei Ihnen in Bewegung ist und wer darüber verhandelt. Was daraus
+                bei euch in Bewegung ist und wer darüber verhandelt. Was daraus
                 folgt, entscheiden wir danach gemeinsam.
               </p>
             </div>
@@ -98,7 +98,7 @@ export default function KontaktPage() {
                       id="organisation"
                       name="organisation"
                       type="text"
-                      placeholder="Ihr Unternehmen"
+                      placeholder="Euer Unternehmen"
                     />
                   </div>
 
@@ -117,14 +117,14 @@ export default function KontaktPage() {
 
                   <div className="field">
                     <label className="field-label" htmlFor="situation">
-                      Ihre Situation
+                      Eure Situation
                     </label>
                     <textarea
                       className="input"
                       id="situation"
                       name="situation"
                       rows={5}
-                      placeholder="Beschreiben Sie kurz, womit Sie sich gerade beschäftigen – welche Spannung, welche Lücke, welches Thema."
+                      placeholder="Beschreibt kurz, womit ihr euch gerade beschäftigt – welche Spannung, welche Lücke, welches Thema."
                     />
                   </div>
 

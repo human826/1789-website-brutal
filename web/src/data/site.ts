@@ -12,9 +12,9 @@ export const NAV = [
 
 export const CONTACT = {
   /** Kontaktseite */
-  mail:       'mary-jane@1789innovations.com',
-  /** Footer — vorläufig wie Kontaktseite, Eingangsadresse noch offen */
-  mailFooter: 'mary-jane@1789innovations.com',
+  mail:       'hello@1789innovations.com',
+  /** Footer — dieselbe Eingangsadresse wie die Kontaktseite */
+  mailFooter: 'hello@1789innovations.com',
   city:       'Frankfurt am Main',
   country:    'Deutschland',
   instagram:  'https://instagram.com',

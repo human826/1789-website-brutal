@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { featuredCases } from '@/data/cases'
-import { PHASES, ARC, BLICK, WORK, AI_HUMAN_NATIVE } from '@/data/approach'
+import { PHASES, BLICK, WORK, AI_HUMAN_NATIVE } from '@/data/approach'
 import { TESTIMONIALS } from '@/data/team'
 import { FEATURED, ITEMS, itemMeta, byline, type LaborItem } from '@/data/labor'
 import { QUESTIONS } from '@/data/site'
@@ -114,8 +114,8 @@ export default function Home() {
 
       {/* ═══ DER BLICK ══════════════════════════════════════════════════════
           No label strip: the 1789 run above already closes off the hero,
-          and the headline opens the argument on its own. The lede sits
-          beside the headline, set tight. Three tensions as cards that
+          and the headline opens the argument on its own (the lede beside it is
+          cut, Mary 01.12.2026). Three tensions as cards that
           show only the term pair and its verdict — the explanation is behind
           them (see Tension) — and a closing thesis whose three questions
           run on in the ticker.                                              */}
@@ -130,13 +130,6 @@ export default function Home() {
                   hat gestern <span className="d-strike">getragen</span>.
                 </span>
               </h2>
-            </div>
-            <div className="c5 lede">
-              {BLICK.intro.map((p) => (
-                <p key={p} className="body-lg">
-                  {p}
-                </p>
-              ))}
             </div>
           </div>
 
@@ -180,13 +173,6 @@ export default function Home() {
                   Wir machen sie entscheidbar.
                 </span>
               </h2>
-            </div>
-            <div className="c5 lede">
-              {WORK.intro.map((p) => (
-                <p key={p} className="body-lg">
-                  {p}
-                </p>
-              ))}
             </div>
           </div>
 
@@ -361,9 +347,6 @@ export default function Home() {
                 </span>
               </h2>
             </div>
-            <div className="c5">
-              <p className="body">{ARC.note}</p>
-            </div>
           </div>
 
           <div className="hairgrid hairgrid-5">
@@ -482,10 +465,10 @@ export default function Home() {
 
       {/* ═══ CTA ════════════════════════════════════════════════════════════ */}
       <ClosingCta
-        eyebrow="Ihr Anlass"
-        line1="Was wird bei Ihnen"
+        eyebrow="Euer Anlass"
+        line1="Was wird bei euch"
         line2="gerade neu verteilt?"
-        body="Ein Erstgespräch beginnt selten mit einer fertig formulierten Strukturfrage. Es reicht der Anlass: eine Neuordnung, eine Integration, ein neues Operating Model, AI in der täglichen Arbeit. Wir klären gemeinsam, welches Problem Ihre Organisation lösen will – und ob unsere Arbeitsweise dafür passt."
+        body="Ein Erstgespräch beginnt selten mit einer fertig formulierten Strukturfrage. Es reicht der Anlass: eine Neuordnung, eine Integration, ein neues Operating Model, AI in der täglichen Arbeit. Wir klären gemeinsam, welches Problem eure Organisation lösen will – und ob unsere Arbeitsweise dafür passt."
         cta="Gespräch anfragen"
       />
     </main>

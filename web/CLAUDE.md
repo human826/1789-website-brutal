@@ -212,7 +212,10 @@ nur unten; oben sitzt eine Korrektur auf die Versalhöhe des Nachbartextes.
       Quelldokumente tragen die Fehler noch.
 - Gedankenstriche im sichtbaren Text sind Halbgeviertstriche (–), nicht
   Geviertstriche (—). Gilt für alle neuen Texte.
-- [ ] Kontakt-E-Mail: Footer und Kontaktseite tragen vorläufig
-      `mary-jane@1789innovations.com` (vorher zwei abweichende Adressen:
-      `hello@1789consulting.de` und `hello@1789.consulting`). Die eigentliche
-      Eingangsadresse für Anfragen ist noch zu klären.
+- [x] Kontakt-E-Mail: Footer und Kontaktseite tragen
+      `hello@1789innovations.com` (Mary, 01.12.2026). Vorher standen dort
+      `hello@1789consulting.de`, `hello@1789.consulting` und vorläufig
+      `mary-jane@1789innovations.com`.
+- Anrede: Die Seite duzt, immer im Plural („Was wird bei euch gerade neu
+  verhandelt?“). Kein „Sie“, kein „du“ (Mary, 01.12.2026). Ausnahme bis zur
+  Neufassung: die Datenschutzerklärung (`legal.ts`).

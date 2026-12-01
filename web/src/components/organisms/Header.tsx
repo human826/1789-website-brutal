@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Wordmark } from '@/components/Wordmark'
 import { NAV } from '@/data/site'
 
@@ -16,9 +16,70 @@ import { NAV } from '@/data/site'
 export function Header() {
   const [open, setOpen] = useState(false)
   const path = usePathname()
+  const toggle = useRef<HTMLButtonElement>(null)
+  const overlay = useRef<HTMLDivElement>(null)
 
   const isActive = (href: string) =>
     href === '/' ? path === '/' : path.startsWith(href)
+
+  /* ═══ DAS OFFENE MENÜ ══════════════════════════════════════════════
+     Das Overlay trug `role="dialog"` und `aria-modal`, verhielt sich aber
+     nicht so: Escape tat nichts, der Fokus blieb hinter dem Menü stehen und
+     lief beim Tabben weiter durch die verdeckte Seite, und der Hintergrund
+     scrollte mit. Wer es mit der Tastatur öffnete, kam nicht wieder heraus,
+     ohne zu raten.
+
+     Gefangen wird der Fokus über den Umschalter und die Punkte des Menüs —
+     in dieser Reihenfolge, die auch die des Dokuments ist. Der Umschalter
+     gehört dazu, weil er der Schließknopf ist: er steht in der Leiste, die
+     über dem Menü sichtbar bleibt, und nicht im Menü selbst.
+
+     Genau deshalb ist `aria-modal` weg. Das Attribut behauptet, alles
+     außerhalb sei nicht verfügbar; hier liegt der Weg hinaus aber
+     außerhalb. Mit der Behauptung verstecken Vorlese-Programme den einen
+     Knopf, den man braucht. Die Rolle bleibt, der Fang sorgt für das
+     Verhalten.                                                             */
+  useEffect(() => {
+    if (!open) return
+    const el = overlay.current
+    if (!el) return
+
+    const scrollLock = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+
+    const ring = () => [
+      ...(toggle.current ? [toggle.current] : []),
+      ...Array.from(el.querySelectorAll<HTMLElement>('a[href], button')),
+    ]
+
+    ring()[1]?.focus()
+
+    function onKey(e: KeyboardEvent) {
+      if (e.key === 'Escape') {
+        e.preventDefault()
+        setOpen(false)
+        toggle.current?.focus()
+        return
+      }
+      if (e.key !== 'Tab') return
+      const f = ring()
+      if (!f.length) return
+      const edge = e.shiftKey ? f[0] : f[f.length - 1]
+      if (document.activeElement === edge) {
+        e.preventDefault()
+        ;(e.shiftKey ? f[f.length - 1] : f[0]).focus()
+      } else if (!f.includes(document.activeElement as HTMLElement)) {
+        e.preventDefault()
+        f[0].focus()
+      }
+    }
+
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = scrollLock
+    }
+  }, [open])
 
   return (
     <>
@@ -76,10 +137,12 @@ export function Header() {
 
           {/* ── Mobile toggle ── */}
           <button
+            ref={toggle}
             className="nav-toggle"
             onClick={() => setOpen(!open)}
             aria-label={open ? 'Menü schließen' : 'Menü öffnen'}
             aria-expanded={open}
+            aria-controls="hauptmenue"
           >
             {open ? '[ X ]' : '[ ≡ ]'}
           </button>
@@ -89,18 +152,28 @@ export function Header() {
       {/* ── Mobile overlay ── */}
       {open && (
         <div
+          id="hauptmenue"
+          ref={overlay}
           className="nav-overlay"
           onClick={() => setOpen(false)}
           role="dialog"
-          aria-modal="true"
           aria-label="Navigation"
         >
           <nav
             className="shell"
             style={{ paddingTop: 'calc(var(--nav-h) + var(--u6))' }}
           >
+            {/* Dieselbe Auszeichnung wie in der Leiste: das Wort der
+                aktuellen Seite im Akzent, dazu `aria-current`. Das Menü
+                sagte bis zum 01.12.2026 als einziges nicht, wo man ist. */}
             {NAV.map((item) => (
-              <Link key={item.href} href={item.href} className="nav-overlay-link">
+              <Link
+                key={item.href}
+                href={item.href}
+                className="nav-overlay-link"
+                data-active={isActive(item.href) || undefined}
+                aria-current={isActive(item.href) ? 'page' : undefined}
+              >
                 <span className="d3">{item.label}</span>
               </Link>
             ))}
@@ -138,7 +211,9 @@ export function Header() {
            Ink, wie jede andere Rückmeldung der Seite, und die aktive Seite
            färbt ihr Wort. Aubergine auf Papier misst 9.9:1, der Unterschied
            steht also auch dann, wenn beide zugleich sichtbar sind. */
-        .nav-link:hover { border-bottom-color: var(--ink); }
+        @media (hover: hover) {
+          .nav-link:hover { border-bottom-color: var(--ink); }
+        }
         .nav-link[data-active],
         .nav-link[data-active]:hover {
           color: var(--red);
@@ -153,6 +228,13 @@ export function Header() {
 
         .nav-overlay {
           position: fixed; inset: 0; z-index: 99;
+          /* Unter der schwebenden Leiste von iOS Safari bleibt ein Streifen
+             der Seite sichtbar, rund 75pt hoch. Das Overlay endet dort, wo
+             der Layout-Viewport endet. 100dvh, 100lvh und 100vh habe ich
+             im Simulator durchprobiert (iOS 26, 01.12.2026) — alle drei
+             messen hier dasselbe, keines schließt die Lücke. Ein fest
+             gesetzter Überstand wäre geraten. Steht als offener Punkt in
+             der CLAUDE.md. */
           background: var(--paper);
           overflow-y: auto;
         }
@@ -161,7 +243,15 @@ export function Header() {
           padding-block: var(--u3);
           border-bottom: var(--rule);
         }
-        .nav-overlay-link:hover .d3 { color: var(--red); }
+        /* Der Hover bleibt auf dem Handy nach dem Tippen hängen. Da die
+           aktuelle Seite denselben Wert trägt, stehen danach zwei Punkte im
+           Akzent, und das Menü sagt nicht mehr eindeutig, wo man ist — im
+           Simulator gesehen. Die Rückmeldung gilt deshalb nur, wo ein Zeiger
+           schweben kann. Die Auszeichnung der aktuellen Seite gilt immer. */
+        @media (hover: hover) {
+          .nav-overlay-link:hover .d3 { color: var(--red); }
+        }
+        .nav-overlay-link[data-active] .d3 { color: var(--red); }
 
         @media (max-width: 860px) {
           .nav-desk { display: none; }

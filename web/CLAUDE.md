@@ -198,6 +198,45 @@ nur unten; oben sitzt eine Korrektur auf die Versalhöhe des Nachbartextes.
 
 ## 5. Offene Punkte
 
+- [x] Desktop-Durchgang bei 1440×900 (01.12.2026). Behoben: eigene Titel
+      je Seite (vierzig Seiten trugen denselben), `aria-current` in der
+      Navigation samt eigener Auszeichnung für die aktive Seite,
+      `scroll-behavior` im Reduced-Motion-Block, und `--ink-45` auf
+      vertieftem Grund (4.02:1 → 4.61:1). Geprüft und in Ordnung: kein
+      horizontaler Überlauf auf keiner Seite, Zeilenlänge nirgends über 68
+      Zeichen (an den gerenderten Zeilen gemessen, nicht an den
+      Absatzkästen — im Zweispaltensatz gibt `getBoundingClientRect` die
+      Breite beider Spalten zurück und täuscht 104 Zeichen vor), CLS 0,
+      Erstladung 192 KB in 12 Anfragen, `:focus-visible` liegt an,
+      Hero-Animation und beide Laufbänder sind gegen Reduced Motion
+      abgesichert, die Pfeile der Stimmen-Leiste scrollen genau eine Karte
+      und kennen ihre Enden.
+- [ ] **Die Seitenköpfe sind bei 1440×900 hoch und leer.** Jede H1 beginnt
+      bei y=176; der erste Inhalt steht auf /projekte bei 760, auf /labor
+      bei 824, auf /leistungen bei 895, auf /ansatz bei 1955 — und auf
+      /kontakt fängt das Formular bei 1038 an, also unter der Kante eines
+      900px-Fensters. Auf der Kontaktseite sieht man beim Öffnen eine Frage
+      und eine Adresse, sonst nichts. Entscheidung für Patrick und Mary:
+      Köpfe kürzen, oder auf /kontakt Kopf und Formular zusammenziehen.
+- [ ] Der Knopf „Gespräch anfragen“ im Hero ist die ersten 1.6 Sekunden
+      unsichtbar (`animation-delay: 1600ms` auf `.hero-actions`, mit
+      `backwards` also von Beginn an leer). Die letzte Schlagzeile ist bei
+      1780ms fertig, der Knopf bei 2020ms. Die primäre Handlung der
+      Startseite ist damit zwei Sekunden lang nicht da. Gewollt oder nicht
+      ist eine Geschmacksfrage — der Preis ist gemessen.
+- [ ] Der Labor-Filter hat keinen Ausgang. Zwölf Chips, Mehrfachauswahl,
+      und wer vier gewählt hat, braucht vier Klicks zurück. Der Kommentar in
+      `LaborMosaic.tsx` begründet das damit, ein „Alle“-Knopf wäre nur ein
+      zweiter Weg zum selben Zustand. Das trifft nur den Hinweg: auf dem
+      Rückweg ist er der einzige kurze. Ein „Auswahl zurücksetzen“ neben der
+      Zählzeile, nur sichtbar wenn gefiltert ist, wäre die kleine Lösung.
+- [ ] Kein Skip-Link. Wer mit der Tastatur navigiert, tabbt auf jeder Seite
+      erst durch sieben Navigationspunkte — auf der Startseite stehen 53
+      fokussierbare Elemente.
+- [ ] Das mobile Menü trägt `role="dialog"` und `aria-modal`, fängt den
+      Fokus aber nicht, schließt nicht auf Escape und sperrt das Scrollen
+      im Hintergrund nicht. Auf dem Desktop ab 860px nicht sichtbar, deshalb
+      im Durchgang nur notiert.
 - [ ] `/intern/svg-morph` ist ein Alt-Werkzeug und noch **nicht** auf das neue
       System umgestellt — einzige Stelle mit Alt-Tokens (terra/sage) und mit
       Klassennamen, die es in `globals.css` nicht gibt. Lag bis 26.11.2026

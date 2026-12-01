@@ -355,8 +355,24 @@ body::after {
   .hero-line:nth-child(3) { animation-delay: 1140ms; }
   /* The actions wipe like everything else. (A 1ms opacity "snap" with
      steps(1) was tried: its end progress computes as 0.9999…, one whole step
-     short of 1, and the compositor held the buttons invisible for good.) */
-  .hero-actions { animation: hero-wipe 420ms steps(4, end) 1600ms backwards; }
+     short of 1, and the compositor held the buttons invisible for good.)
+
+     Die Knöpfe standen bis zum 01.12.2026 bei 1600ms und waren damit die
+     ersten 1,6 Sekunden nicht da — und nicht nur unsichtbar: `clip-path`
+     schneidet auch die Trefferfläche weg, der Knopf war in dieser Zeit
+     nicht anklickbar. Die primäre Handlung der Startseite fehlte also
+     länger, als die Seite zum Laden braucht (457ms gemessen).
+
+     900ms war der erste Versuch — der Moment, in dem die erste Zeile
+     steht. Im Simulator sieht man dann einen fertig gezeichneten Knopf
+     über einem Satz, dem die dritte Zeile noch fehlt: 460ms lang klafft
+     oben ein Loch im Schriftblock, und das liest sich wie ein Ladefehler.
+
+     Deshalb 1140ms: derselbe Takt, in dem die letzte Zeile beginnt. Beide
+     kommen zusammen an — der Knopf ist bei 1560 fertig, die Schlagzeile
+     bei 1780. Anklickbar wird er mit dem ersten Schritt bei 1245 statt
+     bei 1705, also 460ms früher, und der Auftritt bleibt eine Bewegung.  */
+  .hero-actions { animation: hero-wipe 420ms steps(4, end) 1140ms backwards; }
 }
 @keyframes hero-wipe {
   from { clip-path: inset(0 100% 0 0); }

@@ -242,12 +242,20 @@ nur unten; oben sitzt eine Korrektur auf die Versalhöhe des Nachbartextes.
       beim Umbau der Kontaktseite, als derselbe Fehler mir selbst unterlief.
       **Wer einen Abstand setzt, prüft die Marke gegen `:root`** — ein
       falscher Name fällt nicht auf, er wird einfach null.
-- [ ] Der Knopf „Gespräch anfragen“ im Hero ist die ersten 1.6 Sekunden
-      unsichtbar (`animation-delay: 1600ms` auf `.hero-actions`, mit
-      `backwards` also von Beginn an leer). Die letzte Schlagzeile ist bei
-      1780ms fertig, der Knopf bei 2020ms. Die primäre Handlung der
-      Startseite ist damit zwei Sekunden lang nicht da. Gewollt oder nicht
-      ist eine Geschmacksfrage — der Preis ist gemessen.
+- [x] Der Hero-Knopf kommt früher (Patrick, 01.12.2026). Er stand bei
+      `animation-delay: 1600ms` und war anklickbar erst ab 1705ms —
+      `clip-path` schneidet auch die Trefferfläche weg, der Knopf war
+      also nicht nur unsichtbar. Die primäre Handlung der Startseite
+      fehlte damit länger, als die Seite zum Laden braucht (457ms).
+      Jetzt 1140ms, derselbe Takt, in dem die letzte Schlagzeile
+      beginnt: anklickbar ab 1245ms, fertig bei 1560ms, Schlagzeile bei
+      1780ms. 460ms früher, und der Auftritt bleibt eine Bewegung.
+      **900ms war der erste Versuch und ist verworfen:** im Simulator
+      steht dann 460ms lang ein fertiger Knopf über einem Satz, dem die
+      dritte Zeile noch fehlt — ein Loch im Schriftblock, das sich wie
+      ein Ladefehler liest. Bei 1140ms schreibt sich die Zeile sichtbar,
+      während der Knopf steht. Beides im Simulator angesehen, die
+      Zeiten mit `getAnimations()` und `elementFromPoint` gemessen.
 - [x] Der Labor-Filter hat einen Ausgang (Patrick, 01.12.2026).
       „Auswahl zurücksetzen“ steht rechts neben der Zählzeile, auf derselben
       Linie, und nur dann, wenn gefiltert ist. Es trägt nicht die Form der

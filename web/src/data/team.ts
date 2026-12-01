@@ -57,14 +57,19 @@ export const TEAM: Person[] = [
 export type Testimonial = {
   quote: string
   name: string
-  title: string
+  /** Funktion, wie sie die Person selbst führt. Optional: wo sie nicht
+   *  belegt ist, steht in der Karte der Name allein — erfunden wird sie
+   *  nicht. */
+  title?: string
   company: string
   photo: string
   /** Crop override for the landscape band on the card: CSS object-position,
    *  and an optional zoom about `origin` to push lettering in the source out
    *  of the frame. Unset: centred, anchored high (where the faces are). */
   frame?: { position?: string; zoom?: number; origin?: string }
-  linkedin: string
+  /** Nirgends gerendert, nur als Beleg für die Person. Optional, wo das
+   *  Profil nicht vorliegt. */
+  linkedin?: string
   caseHref: string | null
   caseLabel: string | null
 }
@@ -91,6 +96,14 @@ export const TESTIMONIALS: Testimonial[] = [
     linkedin: 'https://www.linkedin.com/in/daniel-kalisch-3b21a651',
     caseHref: '/projekte/innovationskraft-durch-zusammenarbeit',
     caseLabel: 'Innovationskraft durch Zusammenarbeit',
+  },
+  {
+    quote: 'Wenn einfache Antworten nicht mehr reichen. 1789.',
+    name: 'Markus Röck',
+    company: 'Branddirektion Frankfurt am Main',
+    photo: '/testimonials/markus-roeck.jpg',
+    caseHref: '/projekte/steuerung-der-personalgewinnung',
+    caseLabel: 'Eine Steuerung für die Personalgewinnung',
   },
   {
     quote:

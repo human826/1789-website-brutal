@@ -394,12 +394,24 @@ nur unten; oben sitzt eine Korrektur auf die Versalhöhe des Nachbartextes.
       Fotos da sind. Erzeugt mit `npm run covers` (Flux, Black Forest Labs).
       Echt sind nur wd40.jpg, teccle.jpg und pg.jpg sowie alle Bilder in den
       Kapiteln. Wer sie ersetzt, tauscht nur die Datei.
-- [ ] Die Lesefassung der Branddirektion Frankfurt am Main ist ein Arbeitsstand.
-      Das Zitat von Markus Röck steht dort als Vorschlag mit ausstehender
-      Freigabe und ist deshalb **nicht** übernommen. Offen außerdem: ob die
-      Informationsebene (Kennzahlen, Rückmeldung aus der Ausbildung) beschlossen
-      ist — sonst fällt der letzte Punkt der neuen Ordnung weg — und ob die
-      Szene aus dem Strategieworkshop öffentlich stehen darf.
+- [x] Markus Röck steht in den Stimmen auf der Startseite (Patrick,
+      01.12.2026): Freigabe liegt vor, das Zitat lautet „Wenn einfache
+      Antworten nicht mehr reichen. 1789.“, verlinkt auf den Case
+      Personalgewinnung. Die Lesefassung des Cases trägt weiterhin keinen
+      Zitatblock — die Stimme steht nur in der Leiste.
+      **Seine Funktion ist nirgends belegt und deshalb nicht gesetzt.**
+      `title` und `linkedin` sind dafür optional geworden, die Karte
+      zeigt ohne Funktion den Namen allein. Kommt die Funktion, kommt sie
+      als eine Zeile dazu.
+- [ ] Das kurze Zitat reißt ein Loch in die Karte: die Stimmen laufen auf
+      gleicher Höhe, und zwei Zeilen stehen neben fünf. Auf dem Handy bleiben
+      rund 400px Papier zwischen Zitat und Namenszeile. Entweder ein längeres
+      Zitat von Röck oder eine eigene Behandlung kurzer Stimmen.
+- [ ] Die Lesefassung der Branddirektion Frankfurt am Main ist ein
+      Arbeitsstand. Offen: ob die Informationsebene (Kennzahlen,
+      Rückmeldung aus der Ausbildung) beschlossen ist — sonst fällt der
+      letzte Punkt der neuen Ordnung weg — und ob die Szene aus dem
+      Strategieworkshop öffentlich stehen darf.
 - [ ] WTS und greyt tragen die Kurz-Labels des Bestands weiter
       („Motivieren und Entwickeln"), weil die Lesefassungen keine Kachel-Titel
       liefern. Bei greyt ist der Titel auf die Lesefassung gezogen, bei

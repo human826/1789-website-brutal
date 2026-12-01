@@ -308,7 +308,7 @@ export default function Home() {
 
                   <figcaption className="stimme-cap">
                     <span className="data" style={{ color: 'var(--ink)' }}>
-                      {t.name} – {t.title}
+                      {t.title ? `${t.name} – ${t.title}` : t.name}
                     </span>
                     {t.caseHref && (
                       <Link href={t.caseHref} className="unit" title={t.caseLabel ?? ''}>

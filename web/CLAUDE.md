@@ -225,11 +225,25 @@ nur unten; oben sitzt eine Korrektur auf die Versalhöhe des Nachbartextes.
       helle Fläche der Form — zwei dunkle nebeneinander gibt es nicht.
       Der Akzent der zweiten Schlagzeile ist damit Orange statt Aubergine;
       das ist keine neue Farbe, sondern der Akzent, den dieser Grund führt.
-- [ ] Die übrigen Seitenköpfe sind bei 1440×900 weiter hoch und leer. Jede
-      H1 beginnt bei y=176; der erste Inhalt steht auf /projekte bei 760,
-      auf /labor bei 824, auf /leistungen bei 895, auf /ansatz bei 1955.
-      Keine Seite ist dadurch unbedienbar, es kostet jeweils rund einen
-      halben Bildschirm. Entscheidung für Patrick und Mary.
+- [x] Alle Seitenköpfe tragen jetzt dasselbe Paar (Patrick, 01.12.2026):
+      links die Aussage, rechts der Vorspann. `PageHero` setzte ihn bis
+      dahin gestapelt unter die Schlagzeile, im Lesemaß von 558px — und
+      rechts daneben blieben auf 1440px rund 670px leeres Papier, während
+      der Kopf um die Höhe des Vorspanns wuchs. Eine Änderung in
+      `ui.tsx` reicht für /ansatz, /labor, /projekte und /wir;
+      /leistungen und /kontakt führten die Figur schon.
+      Gemessen bei 1440×900, Kopfhöhe vorher → nachher: /labor 463→343,
+      /projekte 529→409, /wir 487→346, /ansatz 667→475. Der erste
+      Inhalt rückt entsprechend um 120 bis 192 Pixel herauf.
+      **Korrektur meiner eigenen Zahlen vom selben Tag:** im ersten
+      Durchgang hatte ich 760 / 824 / 895 / 1955 notiert. Der Messwert
+      stammte aus einem Selektor, der die erste `.tile` im Dokument
+      suchte, nicht den ersten Inhalt nach dem Kopf — auf /ansatz traf
+      er eine Zelle weit unten auf der Seite. Richtig waren 675 / 609 /
+      754 / 813. **Keine dieser Seiten hatte ihren ersten Inhalt unter
+      der Kante** (844 bei 900px Fenster); nur die Kontaktseite hatte
+      das, und die ist eigens umgebaut. Die Köpfe waren leer, nicht zu
+      tief.
 - [x] **Sechs Abstände zeigten auf Marken, die es nicht gibt.** Die Skala
       kennt u, u2, u3, u4, u6, u8, u12, u16 — kein u5, kein u10. Beide
       standen im Code, `var()` fällt dann auf 0 zurück. Sichtbar auf allen

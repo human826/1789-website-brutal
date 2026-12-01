@@ -252,24 +252,40 @@ export function PageHero({
   return (
     <header className="slab" style={{ paddingTop: 'calc(var(--nav-h) + var(--u8))' }}>
       <div className="shell">
-        {/* Keine Seitenmarke über der Schlagzeile: die Navigation zeigt den
+        {/* Das Kopfpaar: links die Aussage, rechts der Vorspann.
+
+            Gestapelt stand der Vorspann bis zum 01.12.2026 unter der
+            Schlagzeile, im Lesemaß von 558px — und rechts daneben blieben
+            auf 1440px rund 670px leeres Papier, während der Kopf um die
+            Höhe des Vorspanns wuchs. Nebeneinander ist er so hoch wie seine
+            Schlagzeile, und die Breite trägt etwas.
+
+            Dieselbe Figur führen /leistungen und /kontakt schon; mit diesen
+            vier Seiten tragen alle sechs Köpfe jetzt denselben Satz.
+
+            Keine Seitenmarke über der Schlagzeile: die Navigation zeigt den
             aktiven Punkt bereits an, und der Titel darunter sagt dasselbe
             noch einmal. Die Marken innerhalb der Seiten bleiben — die
             benennen Abschnitte, nicht die Seite. */}
-        <h1 className="d1" style={{ maxWidth: '20ch' }}>
-          {line1}
-          {line2 && (
-            <>
-              <br />
-              <span className="d-thin d-red">{line2}</span>
-            </>
+        <div className="g12" style={{ alignItems: 'start', rowGap: 'var(--u6)' }}>
+          <div className="c7">
+            <h1 className="d1">
+              {line1}
+              {line2 && (
+                <>
+                  <br />
+                  <span className="d-thin d-red">{line2}</span>
+                </>
+              )}
+            </h1>
+          </div>
+
+          {body && (
+            <div className="c4 s9 lede">
+              <p className="body-lg">{body}</p>
+            </div>
           )}
-        </h1>
-        {body && (
-          <p className="body-lg" style={{ marginTop: 'var(--u6)' }}>
-            {body}
-          </p>
-        )}
+        </div>
       </div>
     </header>
   )

@@ -1046,7 +1046,7 @@ Fettungen im Original sind mit `**…**` markiert (`em()`-Helper).
 > 1789 führt uns bei der Gestaltung eines **Target-Operating-Models**, das den Anforderungen unseres schnelllebigen, dynamischen Marktes gerecht wird. 1789 geht weit über die traditionelle Beratung hinaus: Es handelt sich um einen **gemeinsamen Entwicklungsprozess auf Augenhöhe** – sie sind **Innovatoren mit herausragender Expertise**.
 
 - Name: `Sven Kalisch`
-- Titel: `CEO`
+- Titel: `Gründer und Gesellschafter`
 - Unternehmen: `teccle group`
 - Foto: `/testimonials/sven-kalisch.jpeg`
 - LinkedIn: `https://www.linkedin.com/in/sven-kalisch-b4113610b/`

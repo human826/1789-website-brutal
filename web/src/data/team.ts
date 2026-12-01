@@ -79,7 +79,7 @@ export const TESTIMONIALS: Testimonial[] = [
     quote:
       '1789 führt uns bei der Gestaltung eines **Target-Operating-Models**, das den Anforderungen unseres schnelllebigen, dynamischen Marktes gerecht wird. 1789 geht weit über die traditionelle Beratung hinaus: Es handelt sich um einen **gemeinsamen Entwicklungsprozess auf Augenhöhe** – sie sind **Innovatoren mit herausragender Expertise**.',
     name: 'Sven Kalisch',
-    title: 'CEO',
+    title: 'Gründer und Gesellschafter',
     company: 'teccle group',
     photo: '/testimonials/sven-kalisch.jpeg',
     linkedin: 'https://www.linkedin.com/in/sven-kalisch-b4113610b/',

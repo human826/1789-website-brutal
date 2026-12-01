@@ -217,5 +217,5 @@ nur unten; oben sitzt eine Korrektur auf die Versalhöhe des Nachbartextes.
       `hello@1789consulting.de`, `hello@1789.consulting` und vorläufig
       `mary-jane@1789innovations.com`.
 - Anrede: Die Seite duzt, immer im Plural („Was wird bei euch gerade neu
-  verhandelt?“). Kein „Sie“, kein „du“ (Mary, 01.12.2026). Ausnahme bis zur
-  Neufassung: die Datenschutzerklärung (`legal.ts`).
+  verhandelt?“). Kein „Sie“, kein „du“ (Mary, 01.12.2026). Gilt auch für
+  die Datenschutzerklärung (`legal.ts`).

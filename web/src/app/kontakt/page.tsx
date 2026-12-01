@@ -1,6 +1,13 @@
 import { CONTACT } from '@/data/site'
 import { KontaktFormular } from '@/components/KontaktFormular'
 import { PageHero, SectionHead } from '@/components/ui'
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: 'Kontakt',
+  description:
+    'Ein erstes Gespräch ist zum Zuhören da. Wir wollen verstehen, was bei euch in Bewegung ist und wer darüber verhandelt.',
+}
 
 export default function KontaktPage() {
   return (

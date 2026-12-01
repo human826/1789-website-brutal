@@ -4,9 +4,24 @@ import { notFound } from 'next/navigation'
 import { POSTS, getPostBySlug } from '@/content/labor'
 import { bodyMark, postMeta, PODCAST, type LaborPost } from '@/data/labor'
 import { SectionHead, Plate, ClosingCta } from '@/components/ui'
+import type { Metadata } from 'next'
 
 export function generateStaticParams() {
   return POSTS.map((p) => ({ slug: p.slug }))
+}
+
+/* Der Titel des Beitrags, die Beschreibung der erste Satz seines Vorspanns —
+   beides steht schon in der Datei des Beitrags, hier wird nichts neu
+   geschrieben. */
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>
+}): Promise<Metadata> {
+  const { slug } = await params
+  const p = getPostBySlug(slug)
+  if (!p) return {}
+  return { title: p.title, description: p.intro.split('. ')[0] + '.' }
 }
 
 /* ═══ BEITRAGSSEITE ════════════════════════════════════════════════════════

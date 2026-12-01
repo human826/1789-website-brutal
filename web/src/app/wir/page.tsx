@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { TEAM } from '@/data/team'
 import { PODCAST_SHOW } from '@/data/labor'
 import { PageHero, SectionHead, Plate, Barcode } from '@/components/ui'
+import type { Metadata } from 'next'
 
 /* „Co-Host von Corporate Therapy" steht als Fließtext in drei Kurzprofilen.
    Der Podcast hat seit dem 27.11.2026 eine eigene Seite, also führt sein Name
@@ -30,13 +31,21 @@ function Bio({ text }: { text: string }) {
   )
 }
 
+const LEAD =
+  '1789 besteht aus einem kleinen, interdisziplinären Team. Wir arbeiten als Partner, nicht als Lieferant – und stehen jedem Mandat persönlich gegenüber. Unser Büro in Frankfurt am Main dient als Ort der Begegnung, als Werkstatt und als Studio.'
+
+export const metadata: Metadata = {
+  title: 'Wir',
+  description: LEAD.split('. ').slice(0, 2).join('. ') + '.',
+}
+
 export default function WirPage() {
   return (
     <main>
       <PageHero
         line1="Verschiedene Köpfe,"
         line2="eine Haltung."
-        body="1789 besteht aus einem kleinen, interdisziplinären Team. Wir arbeiten als Partner, nicht als Lieferant – und stehen jedem Mandat persönlich gegenüber. Unser Büro in Frankfurt am Main dient als Ort der Begegnung, als Werkstatt und als Studio."
+        body={LEAD}
       />
 
       {/* ═══ TEAM ═══════════════════════════════════════════════════════════

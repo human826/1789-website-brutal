@@ -131,6 +131,10 @@
 
 @media (prefers-reduced-motion: reduce) {
   :root { --snap: 0ms; }
+  /* `scroll-behavior: smooth` steht weiter unten am html-Element. Wer
+     Bewegung abbestellt hat, bekam sie bei jedem Sprungziel trotzdem — die
+     Seite fuhr über ihre ganze Länge vorbei. */
+  html { scroll-behavior: auto; }
 }
 
 /* ═══ 00 · RESET ═══════════════════════════════════════════════════════════ */
@@ -595,6 +599,24 @@ a.card:hover .plate::before { background-position: 3px 4px; }
    .arc-cell. Auf diesem Grund verschwindet deren Rückmeldung, er gehört
    deshalb nicht unter Flächen, die darauf reagieren.                      */
 .slab-sunk { background: var(--sunk); }
+
+/* Der vertiefte Grund ist eine Stufe dunkler als das Papier, und `--ink-45`
+   ist auf das Papier gerechnet: die Mikrozeile steht dort auf 4.53:1, auf
+   dem vertieften Grund nur noch auf 4.02:1 und damit unter der Schwelle.
+   Betroffen sind die Schlusszelle der Leisten, die Kette im Ansatz und
+   jede Zelle, die beim Überfahren vertieft — die Zeile fällt dann genau
+   in dem Moment unter die Schwelle, in dem man sie liest.
+
+   Der Grund bekommt deshalb seinen eigenen Wert, wie die dunkle Fläche
+   weiter unten auch: #585D61 misst 4.61:1 auf dem vertieften Grund und
+   5.20:1 auf Papier. Gemessen am 01.12.2026, nicht geschätzt. */
+.slab-sunk,
+.endcell,
+.arc-chain,
+.phase:hover,
+.arc-cell:hover,
+.tile:hover,
+a.card:hover { --ink-45: #585D61; }
 
 /* Inverted slab — the dark (Ink Black) register. The accent flips to Electric
    Aqua here (redefining --red in scope), with ink text on any aqua fill. */

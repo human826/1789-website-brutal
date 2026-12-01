@@ -3,9 +3,24 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { cases, getCaseBySlug, type CaseBlock, type CaseSection } from '@/data/cases'
 import { SectionHead, Plate, ClosingCta } from '@/components/ui'
+import type { Metadata } from 'next'
 
 export function generateStaticParams() {
   return cases.map((c) => ({ slug: c.slug }))
+}
+
+/* Jede Seite trägt ihren eigenen Titel: Mandant und Titel des Case, damit
+   acht offene Leisten acht verschiedene Namen zeigen. Die Beschreibung ist
+   die Tagline des Case, nicht neu geschrieben. */
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>
+}): Promise<Metadata> {
+  const { slug } = await params
+  const c = getCaseBySlug(slug)
+  if (!c) return {}
+  return { title: `${c.client}: ${c.title}`, description: c.tagline }
 }
 
 /* Two depths of case. The short ones carry three fields, the reading versions

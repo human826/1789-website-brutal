@@ -45,7 +45,14 @@ export function Header() {
           }}
         >
           {/* The numerals alone — the name is the mark. */}
-          <Link href="/" aria-label="1789 – zur Startseite">
+          <Link
+            href="/"
+            aria-label="1789 – zur Startseite"
+            /* Die Startseite steht nicht in der Leiste — sie hängt an der
+               Wortmarke. Ohne das hier wäre sie die eine Seite, die nicht
+               sagt, dass man auf ihr ist. */
+            aria-current={isActive('/') ? 'page' : undefined}
+          >
             <Wordmark size={20} />
           </Link>
 
@@ -57,6 +64,10 @@ export function Header() {
                 href={item.href}
                 className="nav-link"
                 data-active={isActive(item.href) || undefined}
+                /* Die Markierung war bis zum 01.12.2026 allein die Linie.
+                   Wer die Seite vorgelesen bekommt, hörte auf jeder Seite
+                   dieselben sieben Punkte, ohne zu erfahren, wo er steht. */
+                aria-current={isActive(item.href) ? 'page' : undefined}
               >
                 {item.label}
               </Link>
@@ -117,8 +128,22 @@ export function Header() {
           padding-bottom: 3px; border-bottom: var(--bar) solid transparent;
           transition: border-color var(--snap), color var(--snap);
         }
+        /* Hover und aktive Seite trugen beide eine 2px-Linie, die eine in
+           Ink, die andere in Aubergine. Auf elf Pixel Versalien sind die
+           beiden Werte nicht zu unterscheiden, und solange der Zeiger in der
+           Leiste steht, war nicht mehr zu sehen, auf welcher Seite man ist.
+
+           Die beiden Zustände unterscheiden sich jetzt nicht im Wert
+           derselben Linie, sondern in der Art: der Hover bleibt die Linie in
+           Ink, wie jede andere Rückmeldung der Seite, und die aktive Seite
+           färbt ihr Wort. Aubergine auf Papier misst 9.9:1, der Unterschied
+           steht also auch dann, wenn beide zugleich sichtbar sind. */
         .nav-link:hover { border-bottom-color: var(--ink); }
-        .nav-link[data-active] { border-bottom-color: var(--red); }
+        .nav-link[data-active],
+        .nav-link[data-active]:hover {
+          color: var(--red);
+          border-bottom-color: var(--red);
+        }
 
         .nav-toggle {
           display: none;

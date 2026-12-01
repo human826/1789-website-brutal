@@ -2,6 +2,7 @@ import { POSTS, activeCategories, activeTopics } from '@/content/labor'
 import { LABOR_LEDE, TOPICS } from '@/data/labor'
 import { PageHero, ClosingCta } from '@/components/ui'
 import { LaborMosaic } from '@/components/LaborMosaic'
+import type { Metadata } from 'next'
 
 /* ═══ LABOR ════════════════════════════════════════════════════════════════
    Hier stand bis zum 27.11.2026 ein Mockup: dreizehn erfundene Beiträge,
@@ -15,6 +16,11 @@ import { LaborMosaic } from '@/components/LaborMosaic'
 
    Grundfolge hell, Akzent — der Filter braucht die helle Fläche, und eine
    zweite Fläche hätte das Mosaik geteilt, das als eines liest.             */
+
+export const metadata: Metadata = {
+  title: 'Labor',
+  description: LABOR_LEDE,
+}
 
 export default function LaborPage() {
   const categories = activeCategories()

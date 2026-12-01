@@ -1,6 +1,12 @@
 import Link from 'next/link'
 import { SERVICES, SERVICES_INTRO } from '@/data/services'
 import { SectionHead, ClosingCta, Barcode } from '@/components/ui'
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: 'Leistungen',
+  description: SERVICES_INTRO.lead.split('. ')[0] + '.',
+}
 
 export default function LeistungenPage() {
   return (

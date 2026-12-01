@@ -30,7 +30,7 @@ import {
  */
 
 export const metadata = {
-  title: '1789 – Designsystem',
+  title: 'Designsystem',
   description: 'Spezifikation des Designsystems: Grund, Typografie, Raster, Komponenten, Bewegung.',
 }
 

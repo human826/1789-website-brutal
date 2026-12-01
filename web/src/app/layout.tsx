@@ -27,7 +27,15 @@ const jet = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
-  title: '1789 – STRUCTURE / STRATEGY / GAP',
+  /* Jede Seite trug bis zum 01.12.2026 denselben Titel. In der Leiste, im
+     Verlauf, in den Lesezeichen und in jeder Vorschau in Slack oder LinkedIn
+     waren damit vierzig Seiten nicht voneinander zu unterscheiden. Die
+     Vorlage hängt den Namen an, was die Seite selbst setzt; `default` gilt
+     nur, wo eine Seite nichts setzt — auf der Startseite. */
+  title: {
+    default: '1789 – STRUCTURE / STRATEGY / GAP',
+    template: '%s – 1789',
+  },
   description:
     'Structure · Strategy · Gap Consulting. Wir begleiten Organisationen durch Wandel – strukturell, strategisch, wirksam.',
 

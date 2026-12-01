@@ -3,12 +3,20 @@ import { PHASES, ARC, ANSATZ, AI_HUMAN_NATIVE } from "@/data/approach";
 import { Fragment } from "react";
 import { SectionHead, PageHero, ClosingCta } from "@/components/ui";
 import { AiBand } from "@/components/AiBand";
+import type { Metadata } from "next";
 
 /* Grounds as on the homepage: dark opens a chapter, light carries the
    reading. Three chapters here — where we begin (dark), how we work (light,
    with the AI band as its dark inset), the arc (dark index, then the five
    phases as one light document). Aubergine once, at the end.
    Sequence: L(hero) · D · L · D · L L L L L · A                            */
+
+/* Beschreibung: der erste Satz des Vorspanns, nicht neu geschrieben — so
+   bleibt `approach.ts` die eine Quelle. Gleiches Muster auf allen Seiten. */
+export const metadata: Metadata = {
+  title: "Ansatz",
+  description: ANSATZ.intro.split(". ")[0] + ".",
+};
 
 export default function AnsatzPage() {
   return (

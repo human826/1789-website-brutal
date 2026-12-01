@@ -1312,7 +1312,7 @@ a.endcell:hover .unit { color: var(--red); }
   display: flex;
   flex-direction: column;
   gap: var(--u3);
-  padding-bottom: var(--u5);
+  padding-bottom: var(--u4);
   margin-bottom: var(--u6);
   border-bottom: var(--rule-faint);
 }

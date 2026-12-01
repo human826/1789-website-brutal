@@ -141,7 +141,7 @@ export default async function LaborPostPage({
               steht jeder Beitrag auf derselben Zeile, ob Quadrat oder
               Querformat. */}
           {p.image && (
-            <figure style={{ margin: 'var(--u10) 0 0', maxWidth: plateWidth(p.ratio) }}>
+            <figure style={{ margin: 'var(--u8) 0 0', maxWidth: plateWidth(p.ratio) }}>
               <Plate src={p.image} alt={p.title} ratio={p.ratio} coarse note={null} />
               {p.credit && (
                 <figcaption className="unit" style={{ marginTop: 'var(--u2)' }}>
@@ -164,14 +164,14 @@ export default async function LaborPostPage({
           <div className="g12">
             <div className="c8">
               {p.body.map((para) => (
-                <p key={para.slice(0, 40)} className="body-lg" style={{ marginBottom: 'var(--u5)' }}>
+                <p key={para.slice(0, 40)} className="body-lg" style={{ marginBottom: 'var(--u6)' }}>
                   {para}
                 </p>
               ))}
             </div>
           </div>
 
-          <div style={{ marginTop: 'var(--u10)' }}>
+          <div style={{ marginTop: 'var(--u8)' }}>
             <SectionHead label="Weiter" />
             <div className="g12">
               <div className="c8">
@@ -183,7 +183,7 @@ export default async function LaborPostPage({
                       display: 'flex',
                       flexWrap: 'wrap',
                       gap: 'var(--u2) var(--u4)',
-                      marginTop: 'var(--u5)',
+                      marginTop: 'var(--u4)',
                     }}
                   >
                     {p.links.map((l) =>

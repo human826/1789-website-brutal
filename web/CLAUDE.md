@@ -111,7 +111,7 @@ Dort dockt später der Buzzsprout-Feed an.
 Die Grundfolge je Seite (Stand nach dem Durchgang): Start `D L O D L D L A`,
 Ansatz `D L D L l↓ L l↓ L A` (`l↓` = `.slab-sunk`), Case-Lesefassung
 `L L D L D L O L L A`, Labor `L L A`, Labor-Beitrag `L L A`, Leistungen
-`L O D A`, Cases `L D A`, Wir `L L D`, Kontakt `L D L`. Nie mehr als zwei
+`L O D A`, Cases `L D A`, Wir `L L D`, Kontakt `D L`. Nie mehr als zwei
 helle in Folge, nie zwei dunkle nebeneinander, höchstens ein Orange je Seite.
 Die Phasenstrecke auf /ansatz ist die eine bewusste Ausnahme.
 
@@ -211,13 +211,37 @@ nur unten; oben sitzt eine Korrektur auf die Versalhöhe des Nachbartextes.
       Hero-Animation und beide Laufbänder sind gegen Reduced Motion
       abgesichert, die Pfeile der Stimmen-Leiste scrollen genau eine Karte
       und kennen ihre Enden.
-- [ ] **Die Seitenköpfe sind bei 1440×900 hoch und leer.** Jede H1 beginnt
-      bei y=176; der erste Inhalt steht auf /projekte bei 760, auf /labor
-      bei 824, auf /leistungen bei 895, auf /ansatz bei 1955 — und auf
-      /kontakt fängt das Formular bei 1038 an, also unter der Kante eines
-      900px-Fensters. Auf der Kontaktseite sieht man beim Öffnen eine Frage
-      und eine Adresse, sonst nichts. Entscheidung für Patrick und Mary:
-      Köpfe kürzen, oder auf /kontakt Kopf und Formular zusammenziehen.
+- [x] **Kontaktseite umgebaut** (Patrick, 01.12.2026). Das Formular begann
+      bei y=1038, unter der Kante eines 900px-Fensters: wer die Seite
+      öffnete, sah eine Frage und eine Adresse und musste scrollen, um die
+      einzige Handlung der Seite zu finden. Aus drei Abschnitten sind zwei
+      geworden — der helle Kopf und das dunkle Band mit Prämisse und Daten
+      sind einer, und in ihm steht die Schlagzeile links, Prämisse und
+      Datenblatt rechts (das Kopfpaar von /leistungen). Das spart die
+      Polsterung eines ganzen Abschnitts und 148 Pixel gestapelte Höhe.
+      Erstes Feld jetzt bei 787, drei Felder auf dem ersten Bildschirm.
+      Die Grundfolge ist **D L**: dunkel eröffnet das Kapitel, wie auf der
+      Startseite, und zwischen diesem Grund und dem dunklen Fuß liegt die
+      helle Fläche der Form — zwei dunkle nebeneinander gibt es nicht.
+      Der Akzent der zweiten Schlagzeile ist damit Orange statt Aubergine;
+      das ist keine neue Farbe, sondern der Akzent, den dieser Grund führt.
+- [ ] Die übrigen Seitenköpfe sind bei 1440×900 weiter hoch und leer. Jede
+      H1 beginnt bei y=176; der erste Inhalt steht auf /projekte bei 760,
+      auf /labor bei 824, auf /leistungen bei 895, auf /ansatz bei 1955.
+      Keine Seite ist dadurch unbedienbar, es kostet jeweils rund einen
+      halben Bildschirm. Entscheidung für Patrick und Mary.
+- [x] **Sechs Abstände zeigten auf Marken, die es nicht gibt.** Die Skala
+      kennt u, u2, u3, u4, u6, u8, u12, u16 — kein u5, kein u10. Beide
+      standen im Code, `var()` fällt dann auf 0 zurück. Sichtbar auf allen
+      18 Labor-Beitragsseiten: die Absätze des Haupttextes standen ohne
+      Abstand aufeinander, das Bild klebte am Vorspann, und der
+      Weiter-Block hatte keinen Schnitt nach oben. Dazu die Zählzeile des
+      Labor-Filters, die auf ihrer Linie saß. Ersetzt durch die nächste
+      vorhandene Stufe — u6 für Absatzstapel, wie überall sonst im Projekt,
+      u8 für die Blockabstände, u4 für die kleinen. Gefunden am 01.12.2026
+      beim Umbau der Kontaktseite, als derselbe Fehler mir selbst unterlief.
+      **Wer einen Abstand setzt, prüft die Marke gegen `:root`** — ein
+      falscher Name fällt nicht auf, er wird einfach null.
 - [ ] Der Knopf „Gespräch anfragen“ im Hero ist die ersten 1.6 Sekunden
       unsichtbar (`animation-delay: 1600ms` auf `.hero-actions`, mit
       `backwards` also von Beginn an leer). Die letzte Schlagzeile ist bei

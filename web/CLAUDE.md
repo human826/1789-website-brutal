@@ -199,6 +199,52 @@ nur unten; oben sitzt eine Korrektur auf die Versalhöhe des Nachbartextes.
 
 ## 5. Offene Punkte
 
+- [x] **Die ASCII-Rampe ist gemessen, nicht mehr geraten** (02.12.2026).
+      Marys Einwand, die Zeichnung in der AI-Box sei schwach zu erkennen,
+      trägt — aber weder Schriftgröße noch Kontrast waren die Ursache.
+      Gemessen wurde jedes Kandidatenzeichen in JetBrains Mono auf Ink,
+      mittlere Leuchtdichte je 0.6×1.2em-Zelle, aus einem Canvas
+      zurückgelesen und in L\* umgerechnet:
+      - *Die alte Rampe lief streckenweise rückwärts.* Fünf von sechzehn
+        Stufen wurden dunkler, wo das Foto heller wurde (`^`→`"` −1.6,
+        `"`→`:` −3.6, `~`→`-` −8.5, `o`→`x` −1.6, `x`→`*` −1.7 L\*), zwei
+        weitere lagen unter der Wahrnehmungsschwelle. Von 17 Stufen waren
+        neun unterscheidbar. Jetzt steht dort `" .:~=*o#@"`, nach der
+        Messung sortiert, jede Stufe vorwärts.
+      - *Neun Stufen sind die Decke, keine Wahl.* Zwischen Leerzeichen
+        (L\* 6.7) und dem hellsten dünnen Zeichen (19.0) klafft eine Lücke
+        von 12.4 L\*, die kein ASCII-Zeichen füllt, und `@` ist mit 51.2 das
+        hellste überhaupt — eine voll gedeckte Zelle wäre 83.6. **Helle
+        Flächen können nicht hell werden.** Buchstaben brächten Stufen,
+        läsen sich aber als Text statt als Textur.
+      - *Schriftgröße ändert an der Tonwertstaffelung nichts.* Dieselben
+        L\*-Werte bei 8.59, 12 und 16px. Größer machen bringt räumliche
+        Auflösung, keine Tonwerttrennung. **Wer eine Erkennbarkeitsklage
+        über die Schriftgröße lösen will, dreht an der falschen Zahl.**
+      - *Zwei der vier Bilder waren am Konverter verunglückt.* `processes`
+        trug 54.5 % aller Zellen auf einem einzigen Zeichen, `decision`
+        (der Händedruck) war zu 61.7 % leer und hatte 0.7 % in den hellsten
+        vier Stufen. Die handgesetzten Gamma- und Kontrastwerte je Foto sind
+        deshalb weg; stattdessen läuft jedes Foto über sein eigenes
+        Histogramm (65 % Richtung Ausgleich, `MIX` im Skript). Alle vier
+        Bilder nutzen jetzt alle neun Stufen, und kein Slot braucht mehr
+        eine eigene Einstellung außer `invert`.
+      Gemessen und in Ordnung, ohne Änderung: das Hero-Feld rendert mit
+      `rgba(221,229,227,.3)` auf 2.35:1 zum Grund und deckt 75 % der Zellen;
+      die Schlagzeile darüber fällt selbst auf der hellsten Feldglyphe nur
+      von 14.28:1 auf 6.07:1. Die Phasenzeichnung liegt bei 8.99:1 (Feld)
+      und 4.94:1 (Akzent). Die AI-Box steht auf dunklem Grund, Aqua auf Ink
+      11.89:1 — **nicht** auf Papier, wie ich zwischendurch behauptet hatte.
+      Offen daran: `art-src/` steht weiter in `.gitignore` (Zeile 28), die
+      vier Quellfotos liegen also nur auf Patricks Rechner und die Bilder
+      sind von niemand anderem reproduzierbar. `sharp` ist jetzt immerhin in
+      `package.json` deklariert statt nur transitiv von Next mitgebracht,
+      und der Lauf heißt `npm run ascii`.
+      Nicht gemessen: die Darstellung auf einem echten Gerät. Die
+      5.04px-Schrift bei 375px Fensterbreite stammt aus dem Browser-Pane bei
+      einfacher Pixeldichte; auf einem iPhone liegen drei Gerätepixel
+      darunter. Das gehört in den Simulator.
+
 - [x] **Code-Review vom 02.12.2026 eingearbeitet** (zehn Befunde über die
       zwölf Commits vom 01.12.). Vier davon korrigieren Einträge weiter
       unten in dieser Liste, die als erledigt galten:
@@ -511,12 +557,13 @@ nur unten; oben sitzt eine Korrektur auf die Versalhöhe des Nachbartextes.
       Punkt 13). Die eckigen Klammern bleiben als mögliche Restursache für
       den Knopf-Eindruck.
 - [ ] Offen aus Punkt 13, Geschmacks- und Textentscheidungen für Patrick und
-      Mary: ASCII-Kontrast im Hero, Breite der Wortmarke „1789", ob die
+      Mary: Breite der Wortmarke „1789", ob die
       Einführungstexte rechts bleiben (hängt an Punkt 2), ob „Unser Ansatz"
       auf der Startseite bleibt, Aubergine für die Schluss-CTA, Umbruch in
       den Überschriften, Darstellung der fünf Phasen auf /ansatz, Abstand
       zwischen den Labor-Beiträgen (hängt an Punkt 15), Länge von /ansatz
-      auf dem Handy, Erkennbarkeit der ASCII-Grafik in der AI-Box.
+      auf dem Handy. Die beiden ASCII-Fragen daraus — Kontrast im Hero,
+      Erkennbarkeit in der AI-Box — sind gemessen und oben beantwortet.
 - [x] Geprüft und **kein** Fehler: die Schluss-CTA ist unten bündig, beide
       Spalten enden exakt auf derselben Linie; der Versatz, den Mary sieht,
       ist die ragged Oberkante (27px). Auf den Lesefassungs-Cases steht die

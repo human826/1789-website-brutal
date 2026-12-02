@@ -43,9 +43,11 @@ druckt sie nach `public/1789-designsystem.pdf`. Kurzfassung:
   drei Karten samt AI-Band auf der Startseite, die drei Datenblätter auf
   /leistungen und die Liste „Übertragbar auf" in den Lesefassungen. Die
   Karten der Startseite können dadurch nicht mehr auf Ink kippen — sie
-  stehen schon dort. Ihr Erklärtext steht deshalb dauerhaft offen
-  (`<Tension laid>`), ohne Umschalter; die Karten unter „Der Blick" auf
-  hellem Grund kippen weiter.
+  stehen schon dort. Ihr Erklärtext fährt weiter beim Überfahren ein, auf
+  dem Handy über den Umschalter; Rückmeldung ist der Text selbst und der
+  Umschalter im Akzent. Dauerhaft offene Texte waren am selben Tag kurz
+  live; nachdem Patrick sie gesehen hatte, wollte er zurück zum Einblenden.
+  Wer es erneut versucht, findet die Variante `laid` im Commit ce69f4f.
 - Zwei Schriften: **Martian Mono** (Makro, `.d0`–`.d4`), **JetBrains Mono** (alles andere)
 - Keine Radien (global per Reset erzwungen), keine Schatten, keine Verläufe
 - Kompartimente entstehen durch **Linien**, nicht durch Abstände → `.hairgrid`, `.box`, `hr`

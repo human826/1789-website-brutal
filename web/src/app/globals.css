@@ -1269,12 +1269,6 @@ a.endcell:hover .unit { color: var(--red); }
   .tension-flip:not(.is-open) .tension-body { display: none; }
   .tension-flip:not(.is-open) .close-line { margin-top: var(--u3); }
 }
-/* ── TENSION, AUFGESCHLAGEN — dieselbe Karte, der Text steht immer da ─────
-   Auf Orange stehen die Karten dunkel, und dort gibt es nichts mehr, wohin
-   sie kippen könnten. Der Erklärtext steht deshalb offen (Patrick,
-   02.12.2026): kein Umschalter, kein Zeiger, kein Zustand. Die Karte teilt
-   Raster und Schriftschnitt mit der gekippten Variante, sonst nichts. */
-.tension-laid .d3 { hyphens: manual; }
 /* Three across only where "Getrenntes Interesse." holds one line in a
    third of the shell; below that the tensions stack. */
 @media (max-width: 1180px) {

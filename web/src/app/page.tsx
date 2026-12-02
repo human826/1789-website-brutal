@@ -195,8 +195,14 @@ export default function Home() {
               mehrere Zeilen schlecht. Die drei Karten und das AI-Band bilden
               deshalb einen dunklen Block; das Orange bleibt die Fläche um
               ihn und trägt Marke, Schlagzeile und Schlusssatz. Die Karten
-              können damit nicht mehr auf Ink kippen — sie stehen schon dort.
-              Ihr Text steht deshalb offen (`laid`), ohne Umschalter. */}
+              kippen damit nicht mehr auf Ink, wenn man sie öffnet — sie
+              stehen schon dort. Die Rückmeldung ist der Text, der einfährt,
+              und der Umschalter im Akzent.
+
+              Am selben Tag einmal anders versucht: die Texte dauerhaft
+              offen. Nachdem Patrick es gesehen hatte, wollte er sie wieder
+              beim Überfahren einblenden — auf dem Handy über den
+              Umschalter. */}
           <div className="slab-invert" style={{ marginTop: 'var(--u8)' }}>
             <div className="hairgrid hairgrid-3 tensions">
               {WORK.perspectives.map((p) => (
@@ -206,7 +212,6 @@ export default function Home() {
                   lead={p.lead}
                   body={p.body}
                   close={p.close}
-                  laid
                 />
               ))}
             </div>

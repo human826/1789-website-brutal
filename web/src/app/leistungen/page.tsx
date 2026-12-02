@@ -42,9 +42,11 @@ export default function LeistungenPage() {
       </header>
 
       {/* ═══ DIE DREI LEISTUNGEN ══════════════════════════════════════════════
-          Die laute Fläche der Seite, einmal: die drei Datenblätter stehen auf
-          Orange, in Ink gezeichnet. Auf diesem Grund gibt es keine zweite
-          Farbe — der Rahmen trägt den Kontrast, nicht ein Fülltön.
+          Die laute Fläche der Seite, einmal: Orange ist der Grund, die drei
+          Datenblätter stehen darauf als dunkle Inseln mit heller Schrift
+          (Patrick, 02.12.2026). Bis dahin waren sie in Ink auf Orange
+          gezeichnet; der Fließtext maß dort 4.9:1 und las sich über acht
+          Zeilen schlecht.
           Je ein Datenblatt: Kopfstreifen mit dem Rahmen, links der Name und
           die Erklärung, rechts das Ergebnis und die beiden Zeilen, die sagen,
           wo die Leistung endet und wann sie passt. Der Fuß nennt die Cases. */}
@@ -54,17 +56,13 @@ export default function LeistungenPage() {
 
           <div style={{ display: 'grid', gap: 'var(--u8)' }}>
             {SERVICES.map((s) => (
-              <article key={s.id} id={s.id} className="box-bar">
+              <article key={s.id} id={s.id} className="box-bar slab-invert">
                 {/* ── Kopfstreifen: der Rahmen ── */}
-                <div
-                  style={{
-                    padding: 'var(--u2) var(--pad-dense)',
-                    borderBottom: 'var(--rule)',
-                  }}
-                >
-                  <span className="data" style={{ color: 'var(--ink)' }}>
-                    {s.frame}
-                  </span>
+                {/* Farbe und Kante kommen aus Klassen, nicht aus Inline-Werten:
+                    ein Inline-`var(--ink)` schlägt jede Regel des Grundes
+                    und zeichnete auf der dunklen Insel Ink auf Ink. */}
+                <div className="edge-b" style={{ padding: 'var(--u2) var(--pad-dense)' }}>
+                  <span className="data data-strong">{s.frame}</span>
                 </div>
 
                 <div className="hairgrid hairgrid-2" style={{ border: 0 }}>
@@ -123,9 +121,9 @@ export default function LeistungenPage() {
 
                 {/* ── Fuß: aus der Praxis ── */}
                 <div
+                  className="edge-t"
                   style={{
                     padding: 'var(--u3) var(--pad-dense)',
-                    borderTop: 'var(--rule)',
                     display: 'flex',
                     flexWrap: 'wrap',
                     alignItems: 'baseline',

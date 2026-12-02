@@ -188,25 +188,36 @@ export default function Home() {
           </div>
 
           {/* Same card as the tensions: title and lead in front, the paragraph
-              behind, the verdict with its toggle. */}
-          <div className="hairgrid hairgrid-3 tensions" style={{ marginTop: 'var(--u8)' }}>
-            {WORK.perspectives.map((p) => (
-              <Tension
-                key={p.title}
-                title={p.title}
-                lead={p.lead}
-                body={p.body}
-                close={p.close}
-              />
-            ))}
-          </div>
+              behind, the verdict with its toggle.
 
-          <AiBand
-            label="AI-Human-Native"
-            paragraphs={AI_HUMAN_NATIVE.home.paragraphs}
-            close={AI_HUMAN_NATIVE.home.close}
-            art={2}
-          />
+              Auf Orange stehen Kompartimente dunkel (Patrick, 02.12.2026):
+              Fließtext in Ink auf Orange misst 4.9:1 und liest sich über
+              mehrere Zeilen schlecht. Die drei Karten und das AI-Band bilden
+              deshalb einen dunklen Block; das Orange bleibt die Fläche um
+              ihn und trägt Marke, Schlagzeile und Schlusssatz. Die Karten
+              kippen damit nicht mehr auf Ink, wenn man sie öffnet — sie
+              stehen schon dort. Die Rückmeldung ist der Text, der einfährt,
+              und der Umschalter im Akzent. */}
+          <div className="slab-invert" style={{ marginTop: 'var(--u8)' }}>
+            <div className="hairgrid hairgrid-3 tensions">
+              {WORK.perspectives.map((p) => (
+                <Tension
+                  key={p.title}
+                  title={p.title}
+                  lead={p.lead}
+                  body={p.body}
+                  close={p.close}
+                />
+              ))}
+            </div>
+
+            <AiBand
+              label="AI-Human-Native"
+              paragraphs={AI_HUMAN_NATIVE.home.paragraphs}
+              close={AI_HUMAN_NATIVE.home.close}
+              art={2}
+            />
+          </div>
 
           <div className="g12 statement">
             <p className="d3 c8">

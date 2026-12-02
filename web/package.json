@@ -8,6 +8,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "ascii": "node scripts/img2ascii.mjs",
     "covers": "node --env-file-if-exists=.env.local scripts/case-covers.mjs",
     "styleguide:pdf": "node scripts/styleguide-pdf.mjs"
   },
@@ -23,6 +24,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.1.6",
+    "sharp": "^0.34.5",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

@@ -17,15 +17,22 @@
  * Frame 0 is rendered on the server and on the first client paint (identical,
  * so hydration matches and there is content with no JS). After mount an
  * animation loop writes each frame straight to the node's textContent —
- * bypassing React reconciliation of 15k characters. The loop is throttled,
+ * bypassing React reconciliation of 27k characters. The loop is throttled,
  * pauses when the hero scrolls out of view or the tab is hidden, and does not
  * run at all under prefers-reduced-motion (the static frame stays).
  */
 
 import { useEffect, useRef, useState } from 'react'
 
-const COLS = 160
-const ROWS = 96
+/* Die Glyphen stehen auf 75 % ihrer früheren Größe (Patrick, 02.12.2026).
+   Kleinere Zeichen allein würden das Feld nur schrumpfen lassen; damit es
+   den Hero weiter deckt, wächst das Raster um denselben Faktor (160 × 96 →
+   213 × 128). Das Bild dahinter bleibt dasselbe: abgetastet wird in den
+   alten Rasterkoordinaten, die Wellen sind also gleich groß und nur feiner
+   gezeichnet. */
+const GLYPH = 0.75
+const COLS = Math.round(160 / GLYPH)
+const ROWS = Math.round(96 / GLYPH)
 const STREAKS = ['-', '\\', '|', '/'] as const
 /** Glyphs are ~0.6em wide on a 1.02em line, so one row spans ~1.7 columns. */
 const ROW_ASPECT = 1.7
@@ -50,10 +57,11 @@ function frame(t: number, px: number, py: number): string {
   const hasPointer = px > -500
   for (let y = 0; y < H; y++) {
     for (let x = 0; x < W; x++) {
-      let v = field(x - 1, y - 1, t)
+      let v = field((x - 1) * GLYPH, (y - 1) * GLYPH, t)
       if (hasPointer) {
-        const dx = x - 1 - px
-        const dy = (y - 1 - py) * ROW_ASPECT
+        // in den alten Rasterkoordinaten, damit der Ring so groß bleibt
+        const dx = (x - 1 - px) * GLYPH
+        const dy = (y - 1 - py) * GLYPH * ROW_ASPECT
         const d = Math.hypot(dx, dy)
         // ripples radiating from the pointer, fading over ~16 columns
         v += 0.85 * Math.sin(d * 0.38 - t * 2.6) * Math.exp(-d / 16)

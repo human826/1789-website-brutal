@@ -1673,11 +1673,13 @@ a.endcell:hover .unit { color: var(--red); }
   margin: 0;
   font-family: var(--font-micro);
   /* Cover, like background-size: cover — the glyph size is whichever the
-     box needs more: 160 columns × 0.6em must span the width (1.12cqw ≈ 108%)
-     and 96 rows × 1.02em the height (1.03cqh ≈ 101%). Width alone left blank
-     bands above and below in a tall, narrow window, with the logo band
-     stranded on bare ground at the foot. The overflow crops to the centre. */
-  font-size: max(9px, 1.12cqw, 1.03cqh);
+     box needs more: 213 columns × 0.6em must span the width (0.84cqw ≈ 107%)
+     and 128 rows × 1.02em the height (0.7725cqh ≈ 101%). Width alone left
+     blank bands above and below in a tall, narrow window, with the logo band
+     stranded on bare ground at the foot. The overflow crops to the centre.
+     Alle drei Werte stehen auf 75 % der früheren (9px, 1.12cqw, 1.03cqh);
+     das Raster in AsciiWaves.tsx ist um denselben Faktor größer. */
+  font-size: max(6.75px, 0.84cqw, 0.7725cqh);
   line-height: 1.02;
   letter-spacing: 0;
   white-space: pre;

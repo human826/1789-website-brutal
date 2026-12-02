@@ -742,6 +742,8 @@ a.card:hover { --ink-45: #585D61; }
   );
 }
 .slab-invert.slab-invert .box { border-color: #2C333B; }
+.slab-invert.slab-invert .edge-b,
+.slab-invert.slab-invert .edge-t { border-color: #2C333B; }
 .slab-invert.slab-invert .box-bar { border-color: #3A424B; }
 .slab-invert.slab-invert .rule-faint,
 .slab-invert.slab-invert .ruled,
@@ -829,6 +831,14 @@ a.card:hover { --ink-45: #585D61; }
 .slab-orange.slab-orange .ruled,
 .slab-orange.slab-orange .ruled > li { border-color: #C13D06; }
 .slab-orange.slab-orange .readout dd { border-bottom-color: #C13D06; }
+/* Auf Orange stehen Kompartimente als dunkle Inseln (02.12.2026). Die Regeln
+   oben sind für Linien gemacht, die direkt auf Orange liegen, und sie wiegen
+   genauso schwer wie die des dunklen Grundes — die spätere gewinnt, und in
+   der Insel stünden dunkelorange Linien auf Schwarz. Die Insel bekommt ihren
+   Wert deshalb ausdrücklich zurück. */
+.slab-orange .slab-invert.slab-invert .rule-faint,
+.slab-orange .slab-invert.slab-invert .ruled,
+.slab-orange .slab-invert.slab-invert .ruled > li { border-color: #2C333B; }
 
 /* ═══ 04 · RULES + COMPARTMENTS ════════════════════════════════════════════ */
 
@@ -839,6 +849,11 @@ hr, .rule    { border-top: var(--rule);     width: 100%; }
 
 .box     { border: var(--rule); }
 .box-bar { border: var(--rule-bar); }
+/* Innenkanten eines Kompartiments: der Streifen über und unter dem Inhalt
+   eines Datenblatts. Als Klasse, damit die Kante den Wert ihres Grundes
+   nehmen kann — inline gesetzt bliebe sie auf jedem Grund Ink. */
+.edge-b  { border-bottom: var(--rule); }
+.edge-t  { border-top: var(--rule); }
 .pad     { padding: var(--pad-dense); }
 .pad-sm  { padding: var(--u2); }
 
@@ -1271,6 +1286,9 @@ a.endcell:hover .unit { color: var(--red); }
   hyphens: auto;
 }
 .slab-invert .close-line { color: var(--paper); border-top-color: #2C333B; }
+/* Der Umschalter nimmt auf dunkel die dritte Ink-Stufe dieses Grundes; die
+   Regel für Orange (55 % Ink) gälte sonst auch in der dunklen Insel. */
+.slab-invert .tension-toggle { color: var(--ink-45); }
 .statement {
   margin-top: var(--u8);
   padding-top: var(--u4);

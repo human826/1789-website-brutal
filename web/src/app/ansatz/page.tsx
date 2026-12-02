@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PHASES, ARC, ANSATZ, AI_HUMAN_NATIVE } from "@/data/approach";
+import { sentences } from "@/data/sentences";
 import { Fragment } from "react";
 import { SectionHead, PageHero, ClosingCta } from "@/components/ui";
 import { AiBand } from "@/components/AiBand";
@@ -15,12 +16,12 @@ import type { Metadata } from "next";
    bleibt `approach.ts` die eine Quelle. Gleiches Muster auf allen Seiten. */
 export const metadata: Metadata = {
   title: "Ansatz",
-  description: ANSATZ.intro.split(". ")[0] + ".",
+  description: sentences(ANSATZ.intro, 1),
 };
 
 export default function AnsatzPage() {
   return (
-    <main id="inhalt" tabIndex={-1}>
+    <main id="inhalt">
       <PageHero
         line1="Modelle verändern Praxis."
         line2="Praxis verändert Modelle."

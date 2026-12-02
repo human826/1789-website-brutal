@@ -1,17 +1,17 @@
-import { CONTACT } from '@/data/site'
+import { CONTACT, LEADS } from '@/data/site'
+import { sentences } from '@/data/sentences'
 import { KontaktFormular } from '@/components/KontaktFormular'
 import { SectionHead } from '@/components/ui'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: 'Kontakt',
-  description:
-    'Ein erstes Gespräch ist zum Zuhören da. Wir wollen verstehen, was bei euch in Bewegung ist und wer darüber verhandelt.',
+  description: sentences(LEADS.kontakt, 2),
 }
 
 export default function KontaktPage() {
   return (
-    <main id="inhalt" tabIndex={-1}>
+    <main id="inhalt">
       {/* ═══ KOPF ═══════════════════════════════════════════════════════════
           Die Seite hatte drei Abschnitte: heller Kopf, dunkles Band mit
           Prämisse und Daten, helle Fläche mit der Form. Bei 1440×900 begann
@@ -55,11 +55,7 @@ export default function KontaktPage() {
                 beiden halten sich die Waage, und der Kopf ist 120 Pixel
                 flacher. */}
             <div className="c5 s8">
-              <p className="body-lg">
-                Ein erstes Gespräch ist zum Zuhören da. Wir wollen verstehen, was
-                bei euch in Bewegung ist und wer darüber verhandelt. Was daraus
-                folgt, entscheiden wir danach gemeinsam.
-              </p>
+              <p className="body-lg">{LEADS.kontakt}</p>
 
               <dl className="readout" style={{ marginTop: 'var(--u4)' }}>
                 <dt>E-Mail</dt>

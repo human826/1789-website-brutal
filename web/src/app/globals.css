@@ -131,10 +131,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   :root { --snap: 0ms; }
-  /* `scroll-behavior: smooth` steht weiter unten am html-Element. Wer
-     Bewegung abbestellt hat, bekam sie bei jedem Sprungziel trotzdem — die
-     Seite fuhr über ihre ganze Länge vorbei. */
-  html { scroll-behavior: auto; }
 }
 
 /* ═══ SPRUNG ZUM INHALT ═══════════════════════════════════════════
@@ -151,7 +147,7 @@
   transform: translateY(-300%);
   background: var(--ink);
   color: var(--paper);
-  padding: 10px var(--u2);
+  padding: var(--u) var(--u2);
   font-family: var(--font-micro);
   font-size: var(--t-11);
   font-weight: 600;
@@ -163,7 +159,9 @@
 
 /* Das Sprungziel nimmt den Fokus nur, damit der Sprung ihn mitnimmt — es ist
    kein Bedienelement und bekommt deshalb keinen Fokusring. Ohne das hier
-   zieht `:focus-visible` beim Ankommen einen Rahmen um die ganze Seite. */
+   zieht `:focus-visible` beim Ankommen einen Rahmen um die ganze Seite.
+   Fokussierbar ist das `main` nur für die Dauer des Sprungs, siehe
+   `SkipLink.tsx`. */
 main:focus { outline: none; }
 
 /* ═══ 00 · RESET ═══════════════════════════════════════════════════════════ */
@@ -180,8 +178,16 @@ main:focus { outline: none; }
 
 html {
   -webkit-text-size-adjust: 100%;
-  scroll-behavior: smooth;
   scroll-padding-top: calc(var(--nav-h) + var(--u4));
+}
+/* Weiches Scrollen nur für den, der Bewegung nicht abbestellt hat. Am
+   01.12.2026 stand hier `smooth` ohne Bedingung und weiter oben, im
+   Reduced-Motion-Block, die Rücknahme auf `auto` — bei gleicher Spezifität
+   gewinnt aber die spätere Regel, die Rücknahme griff also nie, und die
+   Seite fuhr bei jedem Sprungziel weiter über ihre ganze Länge. Die
+   Bedingung steht deshalb an der Regel selbst statt an ihrer Rücknahme. */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
 }
 
 body {
@@ -693,6 +699,14 @@ a.card:hover { --ink-45: #585D61; }
   /* Die dritte Ink-Stufe ist auf hellem Grund dunkel genug für Kleintext und
      wäre auf diesem Grund zu dunkel (3.15:1). Der Grund legt sie deshalb um,
      wie er es mit dem Akzent tut — 5.85:1 statt 5.0:1 wie zuvor. */
+  --ink-45: #8A939A;
+}
+/* Die Zellen weiter oben legen `--ink-45` für den vertieften hellen Grund
+   um, und sie taten es auf jedem Grund. Auf dunkel überschrieb der nähere
+   Geltungsbereich damit den Wert dieser Fläche: beim Überfahren einer Kachel
+   fiel die Mikrozeile von #8A939A auf #585D61 — genau in dem Moment, in dem
+   man sie liest. Hier bekommt sie den Wert des dunklen Grundes zurück. */
+.slab-invert :is(.endcell, .arc-chain, .phase:hover, .arc-cell:hover, .tile:hover, a.card:hover) {
   --ink-45: #8A939A;
 }
 /* The class is doubled so a dark island keeps its own values inside another
@@ -1420,7 +1434,7 @@ a.endcell:hover .unit { color: var(--red); }
   white-space: nowrap;
   color: var(--ink);
   border-bottom: var(--rule);
-  padding-bottom: 2px;
+  padding-bottom: calc(var(--u) / 4);
   transition: color var(--snap), border-color var(--snap);
 }
 .labor-filter-reset:hover { color: var(--red); border-bottom-color: var(--red); }
@@ -2123,6 +2137,12 @@ a.card:hover .d3, a.card:hover .d4 { color: var(--red); }
   .s2, .s3, .s4, .s5, .s7, .s8, .s9 { grid-column-start: auto; }
   .hairgrid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Der Vorspann im Seitenkopf steht auf `c4 s9` und fiele hier wie jede
+     schmale Spalte auf die halbe Breite — allein in seiner Zeile, weil die
+     Schlagzeile darüber die ganze nimmt. Bei 768px blieben ihm 345px neben
+     einer leeren Hälfte. Er nimmt die ganze Zeile; sein Lesemaß begrenzt
+     ihn von selbst. */
+  .hero-lede { grid-column: 1 / -1; }
 }
 
 @media (max-width: 720px) {

@@ -27,7 +27,7 @@ export default function LaborPage() {
   const topics = activeTopics(TOPICS)
 
   return (
-    <main id="inhalt" tabIndex={-1}>
+    <main id="inhalt">
       <PageHero line1="Wo Theorie" line2="auf Praxis trifft." body={LABOR_LEDE} />
 
       {/* Ohne Marke und Leiste: das Mosaik folgt direkt auf den Seitenkopf

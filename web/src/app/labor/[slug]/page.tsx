@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { POSTS, getPostBySlug } from '@/content/labor'
 import { bodyMark, postMeta, PODCAST, type LaborPost } from '@/data/labor'
+import { sentences } from '@/data/sentences'
 import { SectionHead, Plate, ClosingCta } from '@/components/ui'
 import type { Metadata } from 'next'
 
@@ -10,9 +11,10 @@ export function generateStaticParams() {
   return POSTS.map((p) => ({ slug: p.slug }))
 }
 
-/* Der Titel des Beitrags, die Beschreibung der erste Satz seines Vorspanns —
-   beides steht schon in der Datei des Beitrags, hier wird nichts neu
-   geschrieben. */
+/* Der Titel des Beitrags, die Beschreibung die ersten zwei Sätze seines
+   Vorspanns — beides steht schon in der Datei des Beitrags, hier wird nichts
+   neu geschrieben. Zwei Sätze, weil jeder Vorspann mit einer Frage beginnt
+   und erst der zweite sagt, wer wo darüber spricht oder schreibt. */
 export async function generateMetadata({
   params,
 }: {
@@ -21,7 +23,7 @@ export async function generateMetadata({
   const { slug } = await params
   const p = getPostBySlug(slug)
   if (!p) return {}
-  return { title: p.title, description: p.intro.split('. ')[0] + '.' }
+  return { title: p.title, description: sentences(p.intro, 2) }
 }
 
 /* ═══ BEITRAGSSEITE ════════════════════════════════════════════════════════
@@ -88,7 +90,7 @@ export default async function LaborPostPage({
   if (!p) notFound()
 
   return (
-    <main id="inhalt" tabIndex={-1}>
+    <main id="inhalt">
       {/* ═══ KOPF ═══════════════════════════════════════════════════════════ */}
       <header
         className="slab"

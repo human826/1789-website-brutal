@@ -43,7 +43,7 @@ const LAB_INDEX = POSTS.slice(1)
 
 export default function Home() {
   return (
-    <main id="inhalt" tabIndex={-1}>
+    <main id="inhalt">
       {/* GROUNDS — dark opens a chapter, light carries the reading.
           The page tells three chapters: the diagnosis (hero → Blick → Woran
           wir arbeiten), the evidence (Cases → Stimmen), the way (Ansatz →

@@ -22,6 +22,20 @@ export function Header() {
   const isActive = (href: string) =>
     href === '/' ? path === '/' : path.startsWith(href)
 
+  /* Der Kopf steht im Layout und überlebt jeden Seitenwechsel, sein Zustand
+     also auch. Geschlossen wurde das Menü nur durch einen Klick in das
+     Overlay, durch Escape, den Umschalter und das Aufziehen des Fensters.
+     Wer bei offenem Menü die Wortmarke antippte — sie bleibt über dem
+     Overlay sichtbar — oder im Browser zurückging, stand auf der neuen Seite
+     vor einem offenen Menü, mit ausgeblendetem Inhalt und gesperrtem Scroll.
+     Der Abgleich läuft beim Rendern und nicht in einem Effekt: so entsteht
+     kein Bild der neuen Seite, auf dem das Menü noch steht. */
+  const [seenPath, setSeenPath] = useState(path)
+  if (seenPath !== path) {
+    setSeenPath(path)
+    setOpen(false)
+  }
+
   /* ═══ DAS OFFENE MENÜ ══════════════════════════════════════════════
      Das Overlay trug `role="dialog"` und `aria-modal`, verhielt sich aber
      nicht so: Escape tat nichts, der Fokus blieb hinter dem Menü stehen und
@@ -156,7 +170,10 @@ export function Header() {
             onClick={() => setOpen(!open)}
             aria-label={open ? 'Menü schließen' : 'Menü öffnen'}
             aria-expanded={open}
-            aria-controls="hauptmenue"
+            /* Das Overlay steht nur im Dokument, solange es offen ist. Ein
+               Verweis auf eine Kennung, die es nicht gibt, ist ein ungültiger
+               IDREF — die Angabe gilt deshalb nur dann. */
+            aria-controls={open ? 'hauptmenue' : undefined}
           >
             {open ? '[ X ]' : '[ ≡ ]'}
           </button>

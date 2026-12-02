@@ -21,6 +21,19 @@ export const CONTACT = {
   linkedin:   'https://de.linkedin.com/company/1789-consulting',
 } as const
 
+/** Vorspänne der Seitenköpfe. Sie standen als Konstante in der jeweiligen
+    Seite, der von /kontakt sogar zweimal von Hand getippt — einmal im Absatz,
+    einmal gekürzt als Beschreibung. Jede Seite liest ihren jetzt hier, und
+    die Beschreibung ist sein Anfang (`sentences`). */
+export const LEADS = {
+  projekte:
+    'Jedes Engagement beginnt mit einer ehrlichen Diagnose des Gaps. Hier folgt eine Auswahl an Herausforderungen, Vorgehen und Ergebnissen echter Projekte.',
+  wir:
+    '1789 besteht aus einem kleinen, interdisziplinären Team. Wir arbeiten als Partner, nicht als Lieferant – und stehen jedem Mandat persönlich gegenüber. Unser Büro in Frankfurt am Main dient als Ort der Begegnung, als Werkstatt und als Studio.',
+  kontakt:
+    'Ein erstes Gespräch ist zum Zuhören da. Wir wollen verstehen, was bei euch in Bewegung ist und wer darüber verhandelt. Was daraus folgt, entscheiden wir danach gemeinsam.',
+} as const
+
 export const FOOTER_CLAIM =
   'Zwischen Strategie und Wirklichkeit liegt eine Lücke. Wir arbeiten in ihr.'
 

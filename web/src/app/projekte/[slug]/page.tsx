@@ -258,7 +258,7 @@ export default async function CasePage({
   ]
 
   return (
-    <main id="inhalt" tabIndex={-1}>
+    <main id="inhalt">
       {/* ═══ 00 · HERO ══════════════════════════════════════════════════════ */}
       <header
         className="slab"

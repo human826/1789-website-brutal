@@ -2,7 +2,7 @@ import Link from 'next/link'
 
 export default function NotFound() {
   return (
-    <main id="inhalt" tabIndex={-1}>
+    <main id="inhalt">
       <section className="slab" style={{ paddingBlock: 'var(--u12)' }}>
         <div className="shell">
           <span className="eyebrow eyebrow-br" style={{ marginBottom: 'var(--u4)' }}>

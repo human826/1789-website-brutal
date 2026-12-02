@@ -1,25 +1,22 @@
 import Link from 'next/link'
 import { cases } from '@/data/cases'
+import { LEADS } from '@/data/site'
+import { sentences } from '@/data/sentences'
 import { PageHero, SectionHead, Plate, ClosingCta } from '@/components/ui'
 import type { Metadata } from 'next'
 
-/* Der Vorspann steht einmal: hier als Konstante, von der Seite und von der
-   Beschreibung gelesen. */
-const LEAD =
-  'Jedes Engagement beginnt mit einer ehrlichen Diagnose des Gaps. Hier folgt eine Auswahl an Herausforderungen, Vorgehen und Ergebnissen echter Projekte.'
-
 export const metadata: Metadata = {
   title: 'Cases',
-  description: LEAD.split('. ')[0] + '.',
+  description: sentences(LEADS.projekte, 1),
 }
 
 export default function ProjektePage() {
   return (
-    <main id="inhalt" tabIndex={-1}>
+    <main id="inhalt">
       <PageHero
         line1="Organisationen,"
         line2="die ihre Ordnung neu verhandelt haben."
-        body={LEAD}
+        body={LEADS.projekte}
       />
 
       {/* ═══ ALLE CASES ═══════════════════════════════════════════════════════

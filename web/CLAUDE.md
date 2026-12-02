@@ -71,6 +71,7 @@ src/app/         Routen (alle Server Components bis auf die Filter, s.u.)
 src/components/  ui.tsx (Primitives), Wordmark, LegalPage, organisms/{Header,Footer}
 src/data/        SÄMTLICHE Texte — site, approach, services, team, legal, cases
                  labor.ts trägt nur noch das Modell, nicht die Beiträge
+                 sentences.ts schneidet Beschreibungen an Satzgrenzen (s.u.)
 src/content/labor/  ein Labor-Beitrag je Datei, plus index.ts
 ```
 
@@ -198,10 +199,52 @@ nur unten; oben sitzt eine Korrektur auf die Versalhöhe des Nachbartextes.
 
 ## 5. Offene Punkte
 
+- [x] **Code-Review vom 02.12.2026 eingearbeitet** (zehn Befunde über die
+      zwölf Commits vom 01.12.). Vier davon korrigieren Einträge weiter
+      unten in dieser Liste, die als erledigt galten:
+      - *Beschreibungen.* Zehn der 18 Labor-Beiträge trugen eine kaputte:
+        vier endeten mitten im Namen („… darüber mit Prof."), sechs auf
+        zwei Punkten. Ursache war `split('. ')[0] + '.'` auf jeder Seite
+        einzeln. Jetzt schneidet `sentences(text, n)` aus
+        `src/data/sentences.ts` an echten Satzgrenzen; Kürzel, Initialen und
+        Ordnungszahlen beenden keinen Satz. Labor-Beiträge nehmen zwei Sätze
+        (die Frage und wer darüber spricht), geprüft an allen 24
+        Beschreibungen im Export. **Wer eine Beschreibung braucht, nimmt
+        diese Funktion und schneidet nicht selbst.**
+      - *`scroll-behavior`.* Die Rücknahme im Reduced-Motion-Block griff
+        nie: `smooth` stand ohne Bedingung weiter unten und gewann bei
+        gleicher Spezifität. Die Bedingung steht jetzt an der Regel selbst
+        (`prefers-reduced-motion: no-preference`).
+      - *Sprung zum Inhalt.* `tabIndex={-1}` auf jedem `main` ließ jeden
+        Mausklick in den Text den Fokus auf das `main` setzen; der nächste
+        Tab sprang auf den ersten Link der Seite und das Fenster von 4528px
+        auf 0. Das `main` ist jetzt nur für die Dauer des Sprungs
+        fokussierbar (`SkipLink.tsx`, dritte `'use client'`-Komponente
+        neben Kopf, Labor-Filter und Kontaktformular). In Chromium geprüft,
+        **nicht in Safari** — dort hing der ursprüngliche Grund für das
+        Attribut.
+      - *`--ink-45` beim Überfahren auf dunkel.* Die Umlegung für den
+        vertieften hellen Grund galt auf jedem Grund und drückte die
+        Mikrozeile dunkler Kacheln beim Überfahren auf #585D61. Auf dunkel
+        bleibt jetzt #8A939A, gemessen 5.19:1 auf der überfahrenen Zelle.
+      Dazu: das mobile Menü schließt beim Seitenwechsel (Wortmarke, Zurück
+      im Browser), `aria-controls` steht nur bei offenem Menü, der Vorspann
+      im Seitenkopf nimmt zwischen 721 und 1024px die ganze Zeile (vorher
+      345px neben einer leeren Hälfte), die Vorspänne von /projekte, /wir
+      und /kontakt liegen als `LEADS` in `site.ts`, und Markus Röck steht
+      im `CONTENT_INVENTORY.md`.
+      **Nicht übernommen:** #585D61 als „neue Farbe". Es ist kein Wert der
+      Palette, sondern `--ink-45` auf dem vertieften Grund, so wie
+      `.slab-invert` denselben Marker auf #8A939A legt — ein Wert je Grund,
+      gemessen und begründet. Und die px-Literale älterer Regeln
+      (`.card-head`, `.card-foot`, die Leiste im Kopf) bleiben; nur die zwei
+      neuen vom 01.12. stehen jetzt auf der Skala.
+
 - [x] Desktop-Durchgang bei 1440×900 (01.12.2026). Behoben: eigene Titel
       je Seite (vierzig Seiten trugen denselben), `aria-current` in der
       Navigation samt eigener Auszeichnung für die aktive Seite,
-      `scroll-behavior` im Reduced-Motion-Block, und `--ink-45` auf
+      `scroll-behavior` im Reduced-Motion-Block (griff nicht, siehe
+      Review vom 02.12.), und `--ink-45` auf
       vertieftem Grund (4.02:1 → 4.61:1). Geprüft und in Ordnung: kein
       horizontaler Überlauf auf keiner Seite, Zeilenlänge nirgends über 68
       Zeichen (an den gerenderten Zeilen gemessen, nicht an den
@@ -283,9 +326,10 @@ nur unten; oben sitzt eine Korrektur auf die Versalhöhe des Nachbartextes.
       fokussierbare Punkt jeder Seite, unsichtbar bis zum Fokus, dann ein
       gefüllter Knopf über der Leiste. Ziel ist das `main` selbst — nicht
       ein Umschlag darum, damit die Vorlesesoftware beim Ankommen den
-      Hauptbereich meldet. Jedes `main` trägt dafür `id="inhalt"` und
-      `tabIndex={-1}`: ohne das nimmt es den Fokus nicht an, und Safari
-      scrollt dann nur, ohne ihn mitzunehmen. Geprüft: Tab landet auf dem
+      Hauptbereich meldet. Jedes `main` trägt dafür `id="inhalt"`; das
+      `tabIndex={-1}` setzt seit dem 02.12. der Sprung selbst und nimmt es
+      danach wieder weg (siehe Review oben). Ohne das Attribut nimmt ein
+      `main` den Fokus nicht an, und Safari scrollt dann nur. Geprüft: Tab landet auf dem
       Link, der Sprung setzt den Fokus auf `MAIN#inhalt`, der nächste Tab
       auf das erste Bedienelement im Inhalt.
 - [x] Das mobile Menü verhält sich wie ein Dialog (Patrick, 01.12.2026).

@@ -11,7 +11,7 @@ const SvgMorphTool = dynamic(() => import('./SvgMorphTool'), { ssr: false })
 
 export default function SvgMorphPage() {
   return (
-    <main id="inhalt" tabIndex={-1} className="pt-32 pb-24" style={{ minHeight: '100vh' }}>
+    <main id="inhalt" className="pt-32 pb-24" style={{ minHeight: '100vh' }}>
       <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 2rem' }}>
         <div style={{ marginBottom: '2rem' }}>
           <p

@@ -16,7 +16,7 @@ export function LegalPage({
   sections: LegalSection[]
 }) {
   return (
-    <main id="inhalt" tabIndex={-1}>
+    <main id="inhalt">
       <header className="slab slab-dense" style={{ paddingTop: 'var(--u8)' }}>
         <div className="shell">
           <h1 className="d1">{title}</h1>

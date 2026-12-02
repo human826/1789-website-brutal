@@ -2,6 +2,8 @@ import { Fragment } from 'react'
 import Link from 'next/link'
 import { TEAM } from '@/data/team'
 import { PODCAST_SHOW } from '@/data/labor'
+import { LEADS } from '@/data/site'
+import { sentences } from '@/data/sentences'
 import { PageHero, SectionHead, Plate, Barcode } from '@/components/ui'
 import type { Metadata } from 'next'
 
@@ -31,21 +33,18 @@ function Bio({ text }: { text: string }) {
   )
 }
 
-const LEAD =
-  '1789 besteht aus einem kleinen, interdisziplinären Team. Wir arbeiten als Partner, nicht als Lieferant – und stehen jedem Mandat persönlich gegenüber. Unser Büro in Frankfurt am Main dient als Ort der Begegnung, als Werkstatt und als Studio.'
-
 export const metadata: Metadata = {
   title: 'Wir',
-  description: LEAD.split('. ').slice(0, 2).join('. ') + '.',
+  description: sentences(LEADS.wir, 2),
 }
 
 export default function WirPage() {
   return (
-    <main id="inhalt" tabIndex={-1}>
+    <main id="inhalt">
       <PageHero
         line1="Verschiedene Köpfe,"
         line2="eine Haltung."
-        body={LEAD}
+        body={LEADS.wir}
       />
 
       {/* ═══ TEAM ═══════════════════════════════════════════════════════════

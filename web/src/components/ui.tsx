@@ -281,7 +281,7 @@ export function PageHero({
           </div>
 
           {body && (
-            <div className="c4 s9 lede">
+            <div className="c4 s9 lede hero-lede">
               <p className="body-lg">{body}</p>
             </div>
           )}

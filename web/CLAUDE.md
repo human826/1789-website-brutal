@@ -40,11 +40,12 @@ druckt sie nach `public/1789-designsystem.pdf`. Kurzfassung:
   Fließtext in Ink auf Orange misst 4.9:1 und liest sich über mehrere Zeilen
   schlecht; in der dunklen Insel sind es 9.0:1. Das Orange bleibt die Fläche
   um die Boxen und trägt Marke, Schlagzeile und Schlusssatz. Gilt für die
-  drei Karten samt AI-Band auf der Startseite und die drei Datenblätter auf
-  /leistungen. Die Karten der Startseite kippen dadurch beim Öffnen nicht
-  mehr auf Ink — sie stehen schon dort; Rückmeldung sind der einfahrende
-  Text und der Umschalter im Akzent. „Übertragbar auf" in den Lesefassungen
-  hat keine Box und steht weiter direkt auf Orange.
+  drei Karten samt AI-Band auf der Startseite, die drei Datenblätter auf
+  /leistungen und die Liste „Übertragbar auf" in den Lesefassungen. Die
+  Karten der Startseite können dadurch nicht mehr auf Ink kippen — sie
+  stehen schon dort. Ihr Erklärtext steht deshalb dauerhaft offen
+  (`<Tension laid>`), ohne Umschalter; die Karten unter „Der Blick" auf
+  hellem Grund kippen weiter.
 - Zwei Schriften: **Martian Mono** (Makro, `.d0`–`.d4`), **JetBrains Mono** (alles andere)
 - Keine Radien (global per Reset erzwungen), keine Schatten, keine Verläufe
 - Kompartimente entstehen durch **Linien**, nicht durch Abstände → `.hairgrid`, `.box`, `hr`

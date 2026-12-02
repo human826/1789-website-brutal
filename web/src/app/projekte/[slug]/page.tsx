@@ -399,8 +399,9 @@ export default async function CasePage({
         <section className="slab slab-orange">
           <div className="shell">
             <SectionHead label="Übertragbar auf" />
-            <div className="g12">
-              <ul className="ruled cols-2 c12">
+            {/* Auf Orange stehen Kompartimente dunkel, siehe CLAUDE.md §2. */}
+            <div className="slab-invert pad">
+              <ul className="ruled cols-2">
                 {c.transfer.map((t) => (
                   <li key={t}>
                     <span className="body">{t}</span>

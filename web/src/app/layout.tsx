@@ -4,6 +4,7 @@ import './globals.css'
 import { Header } from '@/components/organisms/Header'
 import { Footer } from '@/components/organisms/Footer'
 import { SkipLink } from '@/components/SkipLink'
+import { SITE_URL } from '@/data/siteUrl'
 
 /**
  * MACRO — Martian Mono.
@@ -40,24 +41,20 @@ export const metadata: Metadata = {
   description:
     'Structure · Strategy · Gap Consulting. Wir begleiten Organisationen durch Wandel – strukturell, strategisch, wirksam.',
 
-  /**
-   * Site-wide noindex.
-   *
-   * This is an internal dark-horse concept published to a public GitHub Pages
-   * URL. It carries named client cases, attributed testimonials and Impressum
-   * data that have not been signed off for publication, so it must stay out of
-   * search results.
-   *
-   * NOTE: this reduces discoverability, it is NOT access control — anyone with
-   * the URL can still read the site. Remove only when the client has approved
-   * the redesign for public release.
-   */
-  robots: {
-    index: false,
-    follow: false,
-    nocache: true,
-    googleBot: { index: false, follow: false },
-  },
+  /* Indexierung hängt an SITE_URL (siehe src/data/siteUrl.ts). Nur der Build
+     für 1789innovations.com setzt sie; dort sind Kundennamen, Testimonials und
+     Impressum freigegeben (Human, 04.12.2026). Jede andere Kopie — die
+     Vorschau auf GitHub Pages, lokale Builds — bleibt noindex, damit keine
+     zweite Fassung der Seite in den Suchergebnissen steht. */
+  ...(SITE_URL ? { metadataBase: new URL(SITE_URL) } : {}),
+  robots: SITE_URL
+    ? { index: true, follow: true }
+    : {
+        index: false,
+        follow: false,
+        nocache: true,
+        googleBot: { index: false, follow: false },
+      },
 }
 
 export default function RootLayout({

@@ -18,6 +18,11 @@ name: Deploy to one.com (1789innovations.com)
 #   ONECOM_WEBROOT         Webroot der Hauptdomain auf dem Webspace
 #   ONECOM_STAGING_DIR     Webroot der Test-Subdomain
 #   ONECOM_STAGING_URL     https-Adresse der Test-Subdomain
+#
+# Hochgeladen wird seriell (--parallel=1): parallel legt lftp Unterordner
+# nicht zuverlässig an, einzelne Dateien fehlten dann (gemessen 04.12.2026).
+# media/ im Webroot bleibt unangetastet: Dorthin zeigt die Subdomain
+# media.1789innovations.com, und es liegen die Bilder der alten Seite darin.
 
 on:
   push:
@@ -84,7 +89,7 @@ jobs:
         run: |
           lftp --env-password -u "${{ vars.ONECOM_SFTP_USER }}" "sftp://${{ vars.ONECOM_SFTP_HOST }}" -e "
             set sftp:auto-confirm yes; set net:max-retries 3;
-            mirror --reverse --delete --parallel=4 --verbose=1 out/ '${{ vars.ONECOM_STAGING_DIR }}/';
+            mirror --reverse --delete --parallel=1 --verbose=1 out/ '${{ vars.ONECOM_STAGING_DIR }}/';
             bye"
 
   production:
@@ -105,7 +110,7 @@ jobs:
         run: |
           lftp --env-password -u "${{ vars.ONECOM_SFTP_USER }}" "sftp://${{ vars.ONECOM_SFTP_HOST }}" -e "
             set sftp:auto-confirm yes; set net:max-retries 3;
-            mirror --reverse --delete --parallel=4 --verbose=1 --exclude-glob .well-known/ out/ '${{ vars.ONECOM_WEBROOT }}/';
+            mirror --reverse --delete --parallel=1 --verbose=1 --exclude-glob .well-known/ --exclude-glob media/ out/ '${{ vars.ONECOM_WEBROOT }}/';
             bye"
 
       - name: Smoke test

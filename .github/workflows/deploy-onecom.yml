@@ -1,0 +1,124 @@
+name: Deploy to one.com (1789innovations.com)
+
+# Baut den statischen Export für die Hauptdomain und lädt ihn per SFTP in den
+# Webspace bei one.com. Zwei Stufen:
+#
+#   staging    → Test-Subdomain, läuft ohne Freigabe nach jedem Push auf main
+#   production → 1789innovations.com, wartet auf die Freigabe im Environment
+#                „production“ (Human oder Mary-Jane, Beschluss vom 02.12.2026)
+#
+# Patricks deploy.yml (GitHub Pages) bleibt unverändert im Repo, ist in diesem
+# Fork aber deaktiviert.
+#
+# Secrets (Environment-übergreifend, Repo-Ebene):
+#   ONECOM_SFTP_PASSWORD   Passwort für den SSH/SFTP-Benutzer
+# Variablen (Repo-Ebene):
+#   ONECOM_SFTP_HOST       ssh.cbzevvi27.service.one
+#   ONECOM_SFTP_USER       cbzevvi27_ssh
+#   ONECOM_WEBROOT         Webroot der Hauptdomain auf dem Webspace
+#   ONECOM_STAGING_DIR     Webroot der Test-Subdomain
+#   ONECOM_STAGING_URL     https-Adresse der Test-Subdomain
+#
+# Hochgeladen wird seriell (--parallel=1): parallel legt lftp Unterordner
+# nicht zuverlässig an, einzelne Dateien fehlten dann (gemessen 04.12.2026).
+# media/ im Webroot bleibt unangetastet: Dorthin zeigt die Subdomain
+# media.1789innovations.com, und es liegen die Bilder der alten Seite darin.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: onecom-deploy
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - run: npm ci
+
+      - name: Build static export for the root domain
+        env:
+          NEXT_PUBLIC_SITE_URL: https://1789innovations.com
+          NEXT_PUBLIC_BASE_PATH: ''
+        run: npm run build
+
+      - name: Drop internal pages from the upload
+        # /styleguide und /intern sind Arbeitswerkzeuge, keine Seiten für
+        # Besucher; das PDF ist der Ausdruck des Styleguides.
+        run: rm -rf out/styleguide out/intern out/1789-designsystem.pdf out/.nojekyll
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: web/out
+          include-hidden-files: true # .htaccess
+          retention-days: 30
+
+  staging:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: staging
+      url: ${{ vars.ONECOM_STAGING_URL }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: out
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+      - name: Upload to staging
+        env:
+          LFTP_PASSWORD: ${{ secrets.ONECOM_SFTP_PASSWORD }}
+        run: |
+          lftp --env-password -u "${{ vars.ONECOM_SFTP_USER }}" "sftp://${{ vars.ONECOM_SFTP_HOST }}" -e "
+            set sftp:auto-confirm yes; set net:max-retries 3;
+            mirror --reverse --delete --parallel=1 --verbose=1 out/ '${{ vars.ONECOM_STAGING_DIR }}/';
+            bye"
+
+  production:
+    needs: staging
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://1789innovations.com
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: out
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+      - name: Upload to 1789innovations.com
+        env:
+          LFTP_PASSWORD: ${{ secrets.ONECOM_SFTP_PASSWORD }}
+        run: |
+          lftp --env-password -u "${{ vars.ONECOM_SFTP_USER }}" "sftp://${{ vars.ONECOM_SFTP_HOST }}" -e "
+            set sftp:auto-confirm yes; set net:max-retries 3;
+            mirror --reverse --delete --parallel=1 --verbose=1 --exclude-glob .well-known/ --exclude-glob media/ out/ '${{ vars.ONECOM_WEBROOT }}/';
+            bye"
+
+      - name: Smoke test
+        run: |
+          set -e
+          # one.com drosselt schnelle Folgen von Anfragen mit 429; daher die Pause.
+          for p in / /ansatz/ /projekte/ /labor/ /kontakt/ /impressum/ /robots.txt /sitemap.xml; do
+            sleep 3
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://1789innovations.com$p")
+            echo "$code $p"; test "$code" = 200
+          done

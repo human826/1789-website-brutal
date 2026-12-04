@@ -1,0 +1,54 @@
+# ═══ 1789innovations.com · Apache bei one.com ════════════════════════════
+# Liegt in public/, Next.js kopiert die Datei beim Export nach out/.htaccess.
+# Die Seite ist statisch (out/ aus `npm run build`); hier stehen nur
+# Weiterleitungen, Fehlerseite und Cache-Regeln.
+
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # www → ohne www. Nur für die Hauptdomain, damit Test-Subdomains
+  # unberührt bleiben.
+  RewriteCond %{HTTP_HOST} ^www\.1789innovations\.com$ [NC]
+  RewriteRule ^ https://1789innovations.com%{REQUEST_URI} [R=301,L]
+
+  # http → https. Prüft auch den Kopf des vorgeschalteten Proxys, damit
+  # hinter einer TLS-Terminierung keine Schleife entsteht.
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+  # Adressen der alten Seite (bis 12/2026, /de und /en).
+  # Sieben der acht Cases gibt es unter demselben Slug wieder; der achte
+  # führt auf die Übersicht.
+  RewriteRule ^(de|en)/cases/entscheidungen-mit-strategischem-ausmass/?$ /projekte/ [R=301,L]
+  RewriteRule ^(de|en)/cases/([a-z0-9-]+)/?$ /projekte/$2/ [R=301,L]
+  RewriteRule ^(de|en)/cases/?$ /projekte/ [R=301,L]
+  RewriteRule ^(de|en)/imprint/?$ /impressum/ [R=301,L]
+  RewriteRule ^(de|en)/privacy-policy/?$ /datenschutz/ [R=301,L]
+  RewriteRule ^(de|en)(/.*)?$ / [R=301,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Dateien unter /_next/static/ tragen einen Hash im Namen und ändern sich
+  # nie; HTML dagegen immer frisch holen, damit ein Deployment sofort greift.
+  <If "%{REQUEST_URI} =~ m#^/_next/static/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+
+  # Jede Adresse außer der Hauptdomain (Test-Subdomain) bleibt aus den
+  # Suchergebnissen, obwohl der Build dort derselbe ist.
+  <If "%{HTTP_HOST} != '1789innovations.com'">
+    Header always set X-Robots-Tag "noindex, nofollow"
+  </If>
+
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>

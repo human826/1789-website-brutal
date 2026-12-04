@@ -23,6 +23,9 @@ name: Deploy to one.com (1789innovations.com)
 # nicht zuverlässig an, einzelne Dateien fehlten dann (gemessen 04.12.2026).
 # media/ im Webroot bleibt unangetastet: Dorthin zeigt die Subdomain
 # media.1789innovations.com, und es liegen die Bilder der alten Seite darin.
+# Der Ausschluss ist mit ^ an die oberste Ebene gebunden. Ein --exclude-glob
+# media/ trifft jeden Ordner dieses Namens, auch _next/static/media/ mit den
+# Schriften — so geschehen beim Launch am 04.12.2026.
 
 on:
   push:
@@ -110,7 +113,7 @@ jobs:
         run: |
           lftp --env-password -u "${{ vars.ONECOM_SFTP_USER }}" "sftp://${{ vars.ONECOM_SFTP_HOST }}" -e "
             set sftp:auto-confirm yes; set net:max-retries 3;
-            mirror --reverse --delete --parallel=1 --verbose=1 --exclude-glob .well-known/ --exclude-glob media/ out/ '${{ vars.ONECOM_WEBROOT }}/';
+            mirror --reverse --delete --parallel=1 --verbose=1 --exclude '^\.well-known/' --exclude '^media/' out/ '${{ vars.ONECOM_WEBROOT }}/';
             bye"
 
       - name: Smoke test
@@ -121,4 +124,13 @@ jobs:
             sleep 3
             code=$(curl -s -o /dev/null -w '%{http_code}' "https://1789innovations.com$p")
             echo "$code $p"; test "$code" = 200
+          done
+          # Jede Schrift, die das Stylesheet verlangt, muss ausgeliefert werden.
+          base=https://1789innovations.com
+          css=$(curl -s "$base/" | grep -o '/_next/static/chunks/[^"]*\.css' | head -1)
+          test -n "$css"
+          for f in $(curl -s "$base$css" | grep -o 'media/[^)]*\.woff2' | sort -u); do
+            sleep 2
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$base/_next/static/$f")
+            echo "$code /_next/static/$f"; test "$code" = 200
           done

@@ -116,7 +116,9 @@ jobs:
       - name: Smoke test
         run: |
           set -e
+          # one.com drosselt schnelle Folgen von Anfragen mit 429; daher die Pause.
           for p in / /ansatz/ /projekte/ /labor/ /kontakt/ /impressum/ /robots.txt /sitemap.xml; do
+            sleep 3
             code=$(curl -s -o /dev/null -w '%{http_code}' "https://1789innovations.com$p")
             echo "$code $p"; test "$code" = 200
           done

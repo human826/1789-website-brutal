@@ -88,29 +88,6 @@ export const TESTIMONIALS: Testimonial[] = [
   },
   {
     quote:
-      'Es war sehr beeindruckend, **wie schnell uns 1789 bereits nach dem ersten Kennenlernen vollends durchdrungen hat**. 1789 hat uns **gechallenged** – immer anpackend, partnerschaftlich und stets **mit Blick auf klare Resultate und Actions**.',
-    name: 'Daniel Kalisch',
-    title: 'General Manager D.A.CH.',
-    company: 'WD-40 Company',
-    photo: '/testimonials/daniel-kalisch.jpeg',
-    linkedin: 'https://www.linkedin.com/in/daniel-kalisch-3b21a651',
-    caseHref: '/projekte/innovationskraft-durch-zusammenarbeit',
-    caseLabel: 'Innovationskraft durch Zusammenarbeit',
-  },
-  {
-    quote: 'Wenn einfache Antworten nicht mehr reichen. 1789.',
-    name: 'Markus Röck',
-    /* Patrick, 01.12.2026: „Amtsleiter der Branddirektion in Frankfurt am
-       Main“. Hier steht nur das Amt — das Haus nennt die Zeile über dem
-       Zitat, wie bei den anderen fünf Stimmen auch. */
-    title: 'Amtsleiter',
-    company: 'Branddirektion Frankfurt am Main',
-    photo: '/testimonials/markus-roeck.jpg',
-    caseHref: '/projekte/steuerung-der-personalgewinnung',
-    caseLabel: 'Eine Steuerung für die Personalgewinnung',
-  },
-  {
-    quote:
       'Mit einem **tiefen Verständnis für die Herausforderungen eines Konzerns** und für die Notwendigkeit, sich an neue Gegebenheiten anzupassen, wurde 1789 ausgewählt, um von **strategischer Planung über Konzeption bis hin zur Implementierung** als Partner zu fungieren.',
     name: 'Timo Salzsieder',
     title: 'Chief Information Officer',
@@ -119,6 +96,18 @@ export const TESTIMONIALS: Testimonial[] = [
     linkedin: 'https://www.linkedin.com/in/timo-salzsieder-88993514',
     caseHref: null,
     caseLabel: null,
+  },
+  {
+    quote: 'Wenn einfache Antworten nicht mehr reichen. 1789.',
+    name: 'Markus Röck',
+    /* Patrick, 01.12.2026: „Amtsleiter der Branddirektion in Frankfurt am
+       Main“. Hier steht nur das Amt — das Haus nennt die Zeile über dem
+       Zitat, wie bei den anderen Stimmen auch. */
+    title: 'Amtsleiter',
+    company: 'Branddirektion Frankfurt am Main',
+    photo: '/testimonials/markus-roeck.jpg',
+    caseHref: '/projekte/steuerung-der-personalgewinnung',
+    caseLabel: 'Eine Steuerung für die Personalgewinnung',
   },
   {
     quote:
@@ -130,6 +119,32 @@ export const TESTIMONIALS: Testimonial[] = [
     linkedin: 'https://www.linkedin.com/in/viola-krauss-3a09254b',
     caseHref: '/projekte/motivieren-und-entwickeln',
     caseLabel: 'Motivieren und Entwickeln',
+  },
+  {
+    quote:
+      'Es war sehr beeindruckend, **wie schnell uns 1789 bereits nach dem ersten Kennenlernen vollends durchdrungen hat**. 1789 hat uns **gechallenged** – immer anpackend, partnerschaftlich und stets **mit Blick auf klare Resultate und Actions**.',
+    name: 'Daniel Kalisch',
+    title: 'General Manager D.A.CH.',
+    company: 'WD-40 Company',
+    photo: '/testimonials/daniel-kalisch.jpeg',
+    linkedin: 'https://www.linkedin.com/in/daniel-kalisch-3b21a651',
+    caseHref: '/projekte/innovationskraft-durch-zusammenarbeit',
+    caseLabel: 'Innovationskraft durch Zusammenarbeit',
+  },
+  {
+    /* Human, 08.12.2026: Zitat und Foto. Ohne Hervorhebungen, weil das
+       Original keine trägt. Funktion aus Humans Unterlagen zum
+       GTG-Mandat („Gründerin und Geschäftsführerin der Grow Together
+       Germany gUG"); in der Karte steht der Name ohne Rechtsform, wie im
+       Zitat. Kein Case auf der Seite, also kein Link. */
+    quote:
+      'Mit 1789 haben wir zur Gründung von Grow Together Germany unsere Governance aufgestellt und unsere Vision geschärft, daraus ist eine Struktur mit klaren Rollen und Verantwortlichkeiten entstanden, die bis heute trägt. Seitdem begleiten sie uns durch verschiedene Phasen unseres Wachstums, stellen den Status quo auf den Prüfstand und entwickeln Prozesse, die uns effizient und klar aufgestellt halten, bis hin zu eigenen KI-Agenten. Mit 1789 fühlen wir uns nicht einfach beraten, sondern wirklich begleitet.',
+    name: 'Agnesa Kolica',
+    title: 'Gründerin und Geschäftsführerin',
+    company: 'Grow Together Germany',
+    photo: '/testimonials/agnesa-kolica.jpg',
+    caseHref: null,
+    caseLabel: null,
   },
   {
     quote:

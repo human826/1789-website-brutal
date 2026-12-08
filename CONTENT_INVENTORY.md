@@ -1037,7 +1037,7 @@ Terra-Section, 4 Karten sichtbar (Desktop) / 1 (Mobile), Pfeil-Navigation.
 - **H2:** `Was Kunden sagen.`
 - Pfeil-Buttons: `aria-label="Vorherige"` / `aria-label="Nächste"`
 
-### Testimonials (6, in Reihenfolge)
+### Testimonials (7, in Reihenfolge)
 
 Fettungen im Original sind mit `**…**` markiert (`em()`-Helper).
 
@@ -1052,16 +1052,16 @@ Fettungen im Original sind mit `**…**` markiert (`em()`-Helper).
 - LinkedIn: `https://www.linkedin.com/in/sven-kalisch-b4113610b/`
 - Case-Link: `/projekte/integration` · Case-Label: `Integration: 15 Firmen, eine Organisation`
 
-**2 — Daniel Kalisch**
+**2 — Timo Salzsieder**
 
-> Es war sehr beeindruckend, **wie schnell uns 1789 bereits nach dem ersten Kennenlernen vollends durchdrungen hat**. 1789 hat uns **gechallenged** — immer anpackend, partnerschaftlich und stets **mit Blick auf klare Resultate und Actions**.
+> Mit einem **tiefen Verständnis für die Herausforderungen eines Konzerns** und für die Notwendigkeit, sich an neue Gegebenheiten anzupassen, wurde 1789 ausgewählt, um von **strategischer Planung über Konzeption bis hin zur Implementierung** als Partner zu fungieren.
 
-- Name: `Daniel Kalisch`
-- Titel: `General Manager D.A.CH.`
-- Unternehmen: `WD-40 Company`
-- Foto: `/testimonials/daniel-kalisch.jpeg`
-- LinkedIn: `https://www.linkedin.com/in/daniel-kalisch-3b21a651`
-- Case-Link: `/projekte/innovationskraft-durch-zusammenarbeit` · Case-Label: `Innovationskraft durch Zusammenarbeit`
+- Name: `Timo Salzsieder`
+- Titel: `Chief Information Officer`
+- Unternehmen: `Müller Holding GmbH & Co. KG`
+- Foto: `/testimonials/timo-salzsieder.jpeg`
+- LinkedIn: `https://www.linkedin.com/in/timo-salzsieder-88993514`
+- Case-Link: `null` · Case-Label: `null`
 
 **3 — Markus Röck**
 
@@ -1074,18 +1074,7 @@ Fettungen im Original sind mit `**…**` markiert (`em()`-Helper).
 - LinkedIn: keiner hinterlegt
 - Case-Link: `/projekte/steuerung-der-personalgewinnung` · Case-Label: `Eine Steuerung für die Personalgewinnung`
 
-**4 — Timo Salzsieder**
-
-> Mit einem **tiefen Verständnis für die Herausforderungen eines Konzerns** und für die Notwendigkeit, sich an neue Gegebenheiten anzupassen, wurde 1789 ausgewählt, um von **strategischer Planung über Konzeption bis hin zur Implementierung** als Partner zu fungieren.
-
-- Name: `Timo Salzsieder`
-- Titel: `Chief Information Officer`
-- Unternehmen: `Müller Holding GmbH & Co. KG`
-- Foto: `/testimonials/timo-salzsieder.jpeg`
-- LinkedIn: `https://www.linkedin.com/in/timo-salzsieder-88993514`
-- Case-Link: `null` · Case-Label: `null`
-
-**5 — Viola Krauss**
+**4 — Viola Krauss**
 
 > Besonders wertvoll war für uns die Unterstützung seitens 1789 beim **Workshopdesign und der Moderation großer Gruppen**, einerseits im Managementteam aber auch mit ausgewählten Mitarbeitenden. So ist es uns gelungen, **unterschiedliche Zielgruppen aktiv in den Prozess einzubinden**. Außerdem war die Zusammenarbeit geprägt von **großem Vertrauen** und hat zu jedem Zeitpunkt Spaß gemacht.
 
@@ -1096,7 +1085,29 @@ Fettungen im Original sind mit `**…**` markiert (`em()`-Helper).
 - LinkedIn: `https://www.linkedin.com/in/viola-krauss-3a09254b`
 - Case-Link: `/projekte/motivieren-und-entwickeln` · Case-Label: `Motivieren und Entwickeln`
 
-**6 — Henrik Ekstrand**
+**5 — Daniel Kalisch**
+
+> Es war sehr beeindruckend, **wie schnell uns 1789 bereits nach dem ersten Kennenlernen vollends durchdrungen hat**. 1789 hat uns **gechallenged** — immer anpackend, partnerschaftlich und stets **mit Blick auf klare Resultate und Actions**.
+
+- Name: `Daniel Kalisch`
+- Titel: `General Manager D.A.CH.`
+- Unternehmen: `WD-40 Company`
+- Foto: `/testimonials/daniel-kalisch.jpeg`
+- LinkedIn: `https://www.linkedin.com/in/daniel-kalisch-3b21a651`
+- Case-Link: `/projekte/innovationskraft-durch-zusammenarbeit` · Case-Label: `Innovationskraft durch Zusammenarbeit`
+
+**6 — Agnesa Kolica** (ergänzt 08.12.2026, Original ohne Fettungen)
+
+> Mit 1789 haben wir zur Gründung von Grow Together Germany unsere Governance aufgestellt und unsere Vision geschärft, daraus ist eine Struktur mit klaren Rollen und Verantwortlichkeiten entstanden, die bis heute trägt. Seitdem begleiten sie uns durch verschiedene Phasen unseres Wachstums, stellen den Status quo auf den Prüfstand und entwickeln Prozesse, die uns effizient und klar aufgestellt halten, bis hin zu eigenen KI-Agenten. Mit 1789 fühlen wir uns nicht einfach beraten, sondern wirklich begleitet.
+
+- Name: `Agnesa Kolica`
+- Titel: `Gründerin und Geschäftsführerin`
+- Unternehmen: `Grow Together Germany`
+- Foto: `/testimonials/agnesa-kolica.jpg`
+- LinkedIn: keiner hinterlegt
+- Case-Link: `null` · Case-Label: `null`
+
+**7 — Henrik Ekstrand**
 
 > Gemeinsam mit 1789 haben wir ein **Operating Model geschaffen**, angepasst an unsere junge Kultur und Leistungsorientiertheit — unbeeinflusst von leistungsbeschneidenden Strukturen anderer Unternehmen. Zentral war für uns, **die Verantwortungsfähigkeit der Mitarbeiter zu erhöhen**, um ihre Schaffenskräfte zu fördern, was 1789 in der **„Selbstorganisierenden Organisation"** realisieren konnte.
 
